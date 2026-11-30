@@ -1,0 +1,13 @@
+# Private iPhone test setup
+
+This is an adult bench test, not headset acceptance. The iPhone and Windows PC need to be on the same trusted private network. Safari requires a secure context for camera capture: https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia. The server is intentionally limited to application assets and an explicitly selected private IPv4 interface. It has no authentication; anyone on that local network who can connect can load those assets. Stop it when finished. Windows Firewall may require a private-network rule; do not allow public-network access or expose the port to the internet.
+
+## Trusted local certificate
+
+1. Find the PC's active Wi-Fi IPv4 address with `ipconfig` in PowerShell. Use the address of the interface shared with the iPhone, e.g. `192.168.1.42`; the example is not your actual address. If you cannot identify a private address, do not proceed until the network is understood.
+2. Install mkcert from its official instructions: https://github.com/FiloSottile/mkcert#installation. This adds development software; inspect the instructions first. In PowerShell run `mkcert -install` to create and trust a local development CA on Windows. This changes the Windows trust store. Run `mkcert -cert-file local-cert.pem -key-file local-key.pem 192.168.1.42` with your actual address in this repository directory. The app's `.gitignore` excludes PEM files. A different address requires a new certificate.
+3. Transfer **only** `rootCA.pem` from the directory printed by `mkcert -CAROOT` to the iPhone through a trusted private channel. Never transfer or share `rootCA-key.pem` or `local-key.pem`. Follow mkcert's iOS instructions to install the profile and enable full trust. A trusted root can authorize certificates for other sites; use it only on devices you control and remove the profile when finished. Do not bypass Safari certificate warnings.
+4. From this repository, run `python scripts/https_server.py --bind 192.168.1.42 --port 8443 --cert local-cert.pem --key local-key.pem` with your actual IP. Open `https://192.168.1.42:8443/` on the iPhone. If Safari shows a certificate warning, stop and correct the address or trust setup. Do not proceed through it.
+5. Begin in handheld mode. Grant camera permission only for this local site, verify the rear camera and follow the checklist in TESTING.md. Stop the server with Ctrl+C afterward. Do not forward the port or publish the server.
+
+Certificate installation, Windows firewall changes, iPhone access and actual testing have not been performed by this project. They require the device owner. See the upstream mkcert documentation for certificate removal and current platform instructions.

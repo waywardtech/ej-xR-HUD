@@ -20,3 +20,7 @@ Record build commit, iPhone model, iOS, Safari version, headset model, lighting,
 - [ ] Check Safari and home-screen mode separately, offline behavior, lighting changes and runtime errors. Record failures and evidence privately. Parent approves any use or publication.
 
 A failure of a critical camera, optics or safety check blocks headset use. No hardware measurements or participant observations have been recorded.
+
+## RC2 automated results — 2026-11-29
+
+`npm run test:all`: three core tests and eight Chromium browser tests passed. Browser camera tests use generated canvas streams and injected faults; they are not physical camera, Safari or iPhone tests. `python -m unittest discover -s tests -p test_server.py -v`: two passed, including a certificate-verified TLS connection to loopback, allowlist checks and rejection of a public bind. Tested with Node 24.15.0, Python 3.11.9, installed Windows Chrome and Git for Windows OpenSSL. See IPHONE_TESTING.md for private HTTPS preparation.

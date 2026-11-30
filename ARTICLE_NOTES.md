@@ -11,3 +11,7 @@ The project charter records Ellis’s idea to adapt a cardboard viewer after exp
 | E-003 | iPhone and optical test evidence | not captured |
 
 For future assets record time, creator, build/commit, subjects, consent, rights, redaction, publication status and checksum. No participant reactions or quotations were collected.
+
+## 2026-11-29 continuation
+
+The browser suite and Python HTTPS server tests are documented in TESTING.md. All imagery used in those tests is generated; no photos, audio, personal data or physical-device screenshots were captured. No new participant statements were collected.

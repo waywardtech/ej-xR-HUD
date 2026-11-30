@@ -1,6 +1,6 @@
 # ej AR HUD — First Light
 
-Experimental v0.1 RC1 candidate. **Not accepted for headset use.** iPhone, camera, optics, latency, and safety checks are outstanding. This is not a navigation or obstacle-avoidance system. Adult validation first; any child use must follow the viewer manufacturer’s age and fit guidance, seated and directly supervised. Stop for discomfort. Do not walk while wearing it.
+Experimental v0.1 RC2 candidate. **Not accepted for headset use.** iPhone, camera, optics, latency, and safety checks are outstanding. This is not a navigation or obstacle-avoidance system. Adult validation first; any child use must follow the viewer manufacturer’s age and fit guidance, seated and directly supervised. Stop for discomfort. Do not walk while wearing it.
 
 ## Run locally
 
@@ -17,3 +17,7 @@ WebGL is required; unsupported devices show STOP. A clean video element remains 
 ## Development
 
 Node 20+ runs `npm test`. Python serves the static files. No npm install or build step is necessary. The original Drive development archive is retained at `baseline.zip`, with extracted source under `baseline/`. See DEVELOPMENT_LOG.md for provenance and test history. The source repository initially contained only `.gitattributes`.
+
+## Browser and private iPhone testing
+
+Install Node dependencies with `npm ci`, then run `npm run test:all`. The browser suite uses the installed Google Chrome at `C:/Program Files/Google/Chrome/Application/chrome.exe`; set `CHROME_PATH` to another Chromium executable when necessary. Python server tests: `python -m unittest discover -s tests -p test_server.py -v` (the TLS test uses Git for Windows OpenSSL and skips if absent). See [IPHONE_TESTING.md](IPHONE_TESTING.md) for the private HTTPS workflow and certificate trust implications. The optional boot button runs in setup; speech is off by default and only uses a voice reported as local by the browser. Browser-provided voice availability varies.

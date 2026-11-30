@@ -1,1 +1,17 @@
-{"name":"ej-ar-hud","version":"0.1.0-rc.1","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.js"},"engines":{"node":">=20"}}
+{
+  "name": "ej-ar-hud",
+  "version": "0.1.0-rc.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/core.test.js",
+    "test:browser": "node --test --test-concurrency=1 tests/browser.test.js",
+    "test:all": "npm test && npm run test:browser"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1"
+  }
+}
