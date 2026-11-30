@@ -1,0 +1,5 @@
+# Changelog
+
+## 0.1 RC1 candidate — 2026-11-29
+
+Recovered v0.1-dev from Drive; retained unchanged. Added WebGL monoscopic single/dual display, radial adjustment, calibration grid, analogue effects, simulation, independently drawn HUD, source-labelled frame rates and camera lifecycle handling. Added desktop unit tests, documentation and adult acceptance checklist. Browser simulation and STOP inspected manually. Device acceptance not run. This is an engineering candidate, not an approved release.

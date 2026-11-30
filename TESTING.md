@@ -1,0 +1,22 @@
+# Testing and acceptance
+
+## Automated results — 2026-11-29
+
+Windows, Node 24.15.0: `npm test`: **3 passed, 0 failed** (watchdog boundary, fit math, rate arithmetic). `node --check app.js` and `node --check core.js`: passed. Initial unit test failed due to exact floating point equality; adjusted assertion tolerance and reran successfully. These tests do not simulate browser camera lifecycle or prove safety.
+
+## Desktop manual observation
+
+Chrome on Windows, localhost, simulated source: app loaded, simulation displayed, hiding controls worked, STOP / CONTROLS returned setup with STOP message. WebGL simulation rendered slowly (about 8 FPS shown in one observation); this is not a device benchmark. Screenshot was inspected interactively but not saved. Initial port 8765 reached an unrelated service and returned 501; rerun on 49183 reached the app. All other combinations remain untested.
+
+## Adult physical acceptance — all NOT RUN
+
+Record build commit, iPhone model, iOS, Safari version, headset model, lighting, settings and evidence. Adult seated; no walking. Child use only after parent review and manufacturer age/fit guidance.
+
+- [ ] Trusted HTTPS, permission granted and denied; rear camera actually selected; no mirror reversal and correct landscape orientation.
+- [ ] Camera aperture unobstructed; handheld natural colour; dual alignment, focus and grid, crop/scale and radial setting across both eyes without discomfort or clipping.
+- [ ] Test stop/restart, permission revocation, camera interruption, background/foreground and stale frames. Verify stale content is replaced with conspicuous STOP; do not rely on the watchdog while the OS suspends the page.
+- [ ] Check natural bypass and effects at settings intended for use, HUD readability, no rapid flashing, heat and comfort; stop for discomfort.
+- [ ] Measure glass-to-glass latency externally with a changing stimulus and high-frame-rate camera, at least ten samples; record median, maximum, uncertainty, battery and temperature. FPS is not latency.
+- [ ] Check Safari and home-screen mode separately, offline behavior, lighting changes and runtime errors. Record failures and evidence privately. Parent approves any use or publication.
+
+A failure of a critical camera, optics or safety check blocks headset use. No hardware measurements or participant observations have been recorded.

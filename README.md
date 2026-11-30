@@ -1,0 +1,19 @@
+# ej AR HUD — First Light
+
+Experimental v0.1 RC1 candidate. **Not accepted for headset use.** iPhone, camera, optics, latency, and safety checks are outstanding. This is not a navigation or obstacle-avoidance system. Adult validation first; any child use must follow the viewer manufacturer’s age and fit guidance, seated and directly supervised. Stop for discomfort. Do not walk while wearing it.
+
+## Run locally
+
+No packages are required for the application. With Python 3 installed, run `python -m http.server 49183 --bind 127.0.0.1` in this directory and open http://127.0.0.1:49183/ in a desktop browser. Choose **Simulated camera** for an offline demonstration. Choose a display mode and hide controls. STOP / CONTROLS stops the source and returns to setup. Camera permission is requested only after Start camera.
+
+For the iPhone, use a private, trusted HTTPS server reachable on the local network. Ordinary LAN HTTP is not a secure camera context; localhost on the PC does not refer to the phone. Certificate provisioning and a compatible private HTTPS server are not included. Do not bypass browser certificate warnings. Open in Safari, start in handheld mode, grant camera access, and perform the adult checks in TESTING.md before considering a viewer. Rear-facing is a preference, not a guarantee: verify the actual camera and orientation.
+
+## Controls and boundaries
+
+Two eyes receive the same monoscopic image. Scale controls fit versus crop; eye centres adjust symmetrically, vertical centre shifts both. Lens correction is an uncalibrated radial coefficient; grid and controls are aids, not a validated optical prescription. Natural colour bypasses red, noise, scanlines and bleed; resolution and optical settings remain active. Source, frame rates and unavailable sensors are labelled. Camera cadence is measured with video frame callbacks where supported, otherwise estimated from video time; render cadence is counted, not a latency measurement. Simulation cadence is simulated. A 750 ms stale-frame watchdog is best effort and runs only while the page can execute; operating system suspension can delay it. Camera interruption, backgrounding or graphics failure stops the session. Restart requires an explicit action.
+
+WebGL is required; unsupported devices show STOP. A clean video element remains separate from the degraded display, but no detection is implemented. No telemetry, identity, recording or network service is implemented. This candidate is not a validated release. See ROADMAP.md and TESTING.md.
+
+## Development
+
+Node 20+ runs `npm test`. Python serves the static files. No npm install or build step is necessary. The original Drive development archive is retained at `baseline.zip`, with extracted source under `baseline/`. See DEVELOPMENT_LOG.md for provenance and test history. The source repository initially contained only `.gitattributes`.
