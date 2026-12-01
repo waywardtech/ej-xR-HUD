@@ -27,3 +27,7 @@ A synthetic UI screenshot of simulated label controls is retained at evidence/20
 ## 2026-12-01 — Sensorium evidence
 
 A headless synthetic screenshot is retained at evidence/2026-12-01-sensorium-simulated.png. It includes no live camera content or participant. The shown frame rate is an observation of a software-rendered test, not a device benchmark. No new participant statements were collected.
+
+## 2026-12-01 — marker experiment
+
+The sample project marker and headless generated-camera screenshot evidence/2026-12-01-project-marker.png are synthetic; no person or live camera was recorded. No physical-device validation or participant reactions were captured.

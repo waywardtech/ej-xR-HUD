@@ -17,3 +17,5 @@ No stereo depth, navigation, obstacle avoidance, face identity or real threat as
 Browser integration coverage and private HTTPS setup are now available. A local-voice boot is optional and cancellable. Hardware and Safari checks remain NOT RUN; no software test authorizes headset use.
 
 The Sensorium experiment includes opt-in relative image brightness, explicitly marked simulated or estimated, and static simulated fictional faults. It is not a lux sensor or a real danger classifier. No device validation is implied.
+
+An experimental local QR scanner recognizes only constrained project markers and can save a user-confirmed label. It is not biometric recognition or reliable identity verification. Browser tests use generated frames; physical-device acceptance remains open.

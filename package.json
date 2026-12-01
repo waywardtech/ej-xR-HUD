@@ -12,6 +12,10 @@
     "node": ">=20"
   },
   "devDependencies": {
-    "playwright-core": "1.65.1"
+    "playwright-core": "1.65.1",
+    "qrcode": "1.5.4"
+  },
+  "dependencies": {
+    "jsqr": "1.4.0"
   }
 }

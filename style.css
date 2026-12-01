@@ -9,3 +9,7 @@
 #status.alarm{background:#951c16;color:white;border:2px solid #fff;padding:12px;font-size:16px;margin-top:8px}
 
 #lightStatus{font-size:10px;letter-spacing:.08em;color:#dca18d;padding-top:8px}
+
+#markerStatus,.marker-help{font-size:10px;letter-spacing:.06em;color:#dca18d;padding-top:8px}.marker-help a{color:#ffd4c3}
+
+.marker-consent{display:inline-flex;gap:5px;align-items:center;margin:6px}#markerMemoryStatus{color:#fff;min-height:1em}

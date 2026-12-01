@@ -19,3 +19,7 @@ Added local simulated label management, explicit optical-profile save/reset and 
 ## Unreleased — Sensorium experiment, 2026-12-01
 
 Added opt-in estimated relative image brightness and manually selected fictional faults. Both have explicit source/simulation labels. No real threat classification or lux measurement.
+
+## Unreleased — project marker experiment, 2026-12-01
+
+Added opt-in local QR worker, a sample project marker, explicit-consent local marker labels and deletion. Marker association is not verified identity.

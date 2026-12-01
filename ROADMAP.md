@@ -19,3 +19,7 @@ A single simulated-target label can be stored, corrected and deleted locally; an
 ## 2026-12-01 — Sensorium experiments
 
 Added opt-in relative image brightness and manually selected fictional faults. GPS, orientation, calibrated range, real person/cat/object detection, face localization and actual threat classification are not implemented. The reading is not lux and changes with automatic exposure and image processing.
+
+## 2026-12-01 — project marker prototype
+
+Local QR scanning and user-confirmed marker-label mappings are implemented as an experimental, copyable marker association. No face matching or identity verification is implemented. Tests used generated frames; physical camera, latency, iPhone Safari and subject consent workflows still require adult review. Person/cat/object detection, tracking, speech commands and recording remain future work.

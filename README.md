@@ -12,7 +12,7 @@ For the iPhone, use a private, trusted HTTPS server reachable on the local netwo
 
 Two eyes receive the same monoscopic image. Scale controls fit versus crop; eye centres adjust symmetrically, vertical centre shifts both. Lens correction is an uncalibrated radial coefficient; grid and controls are aids, not a validated optical prescription. Natural colour bypasses red, noise, scanlines and bleed; resolution and optical settings remain active. Source, frame rates and unavailable sensors are labelled. Camera cadence is measured with video frame callbacks where supported, otherwise estimated from video time; render cadence is counted, not a latency measurement. Simulation cadence is simulated. A 750 ms stale-frame watchdog is best effort and runs only while the page can execute; operating system suspension can delay it. Camera interruption, backgrounding or graphics failure stops the session. Restart requires an explicit action.
 
-WebGL is required; unsupported devices show STOP. A clean video element remains separate from the degraded display, but no detection is implemented. No telemetry, identity, recording or network service is implemented. This candidate is not a validated release. See ROADMAP.md and TESTING.md.
+WebGL is required; unsupported devices show STOP. A clean video element remains separate from the degraded display. Optional project-marker scanning and relative image brightness are available; there is no object or face detection, biometric identity, recording or external network service. This candidate is not a validated release. See ROADMAP.md and TESTING.md.
 
 ## Development
 
@@ -33,3 +33,9 @@ Use the simulated target memory controls to save, change or delete a label for t
 ## Relative light and fictional faults
 
 Relative light is opt-in. With a source running, the app samples a 32×18 copy of the clean source at most once per second and displays a 0–100 weighted RGB brightness estimate. Camera exposure, color processing and scene content affect the result; it is not lux or a calibrated light meter. Simulation is explicitly labelled SIM; a camera reading is labelled EST. It clears when the session stops, is not recorded, and a readback failure disables the feature. Fictional fault choices are manually selected, clearly labelled SIMULATED FAULT, and do not assess people or danger.
+
+## Experimental project markers
+
+Enable “Scan project QR markers” with a live camera, and aim at the [sample project marker](marker-demo.png) on another screen or printed on paper. Only QR text matching `EJHUD:` followed by 1–24 uppercase ASCII letters, digits, underscores or hyphens is accepted; arbitrary QR text is discarded and URLs are never opened. Camera frames are sampled locally and decoded in a worker. Scanning is off by default, runs only with a live camera and stops on STOP.
+
+To name an observed marker, type a label, confirm permission and select Save / Update. Change a label the same way; use Saved markers and Delete selected label to remove one, even when the camera is off. Mappings remain in local storage for this browser and origin until removed or browser data is cleared. A QR marker can be copied, so a label is only a user-assigned association, never proof of identity. Do not associate a person without their consent. The sample is intentionally public and shared; make separate markers with non-personal IDs for experiments. See THIRD_PARTY.md and TESTING.md.
