@@ -31,3 +31,7 @@ Added vendored Apache-2.0 jsQR decoding in a single local worker, a sample marke
 ## 2026-12-01 — Mission Log video experiment
 
 Added opt-in video-only composited capture, visible per-eye REC, a 30-second and 50 MiB cap, and explicit download/discard. Stopping the source ends recording. A manual requestFrame test produced an empty file; switched to timed capture and verified a later decoded frame contains synthetic scene pixels. Ten unit, 26 browser and two HTTPS-server tests passed; zero audio tracks were confirmed in Chromium synthetic capture. Inspected a synthetic recording indicator screenshot. Restarted private HTTPS and verified updated assets using the local CA. No physical camera, iPhone, person or real-world recording was tested.
+
+## 2026-12-01 — image and audio meters
+
+User clarified that volume charts mean both audio and visual analysis. Added whole-frame and centered-patch brightness/RGB levels and separate eight-bin brightness distributions with in-memory histories. Added opt-in overall microphone RMS and history, active indicator, and stop/permission/interruption handling. No sound localization or calibration claimed. Full suite: 12 unit, 30 browser, two server tests passed; after histogram/indicator refinement the affected seven browser tests and 12 unit tests passed. A concurrent software-rendered screenshot job was stopped due to resource contention; a later sequential synthetic screenshot was inspected. No physical camera, microphone or iPhone test occurred.

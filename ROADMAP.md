@@ -27,3 +27,7 @@ Local QR scanning and user-confirmed marker-label mappings are implemented as an
 ## 2026-12-01 — Mission Log experiment
 
 Video-only composited recording is implemented behind explicit controls, with a visible indicator, bounded capture and manual download/discard. Physical camera and iPhone format, performance, interruption and privacy acceptance are still untested. Exportable diagnostic reports and demonstration footage are not implemented.
+
+## 2026-12-01 — image and sound charts
+
+Added whole-frame and center RGB/brightness histories and brightness distributions, plus an optional overall microphone RMS chart. These are uncalibrated and do not locate sound. Physical camera, microphone, iPhone, visual alignment and performance acceptance remain open.

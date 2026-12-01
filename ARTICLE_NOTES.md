@@ -35,3 +35,7 @@ The sample project marker and headless generated-camera screenshot evidence/2026
 ## 2026-12-01 — Mission Log evidence
 
 The recording indicator screenshot at evidence/2026-12-01-recording-indicator.png uses only the built-in simulated scene. Automated recording tests decoded generated video in memory; no real camera, participant or physical device was recorded.
+
+## 2026-12-01 — image and audio chart evidence
+
+The screenshot evidence/2026-12-01-image-audio-charts.png uses the generated visual scene and a mocked microphone signal. It is not evidence of real-world microphone, camera or iPhone performance.

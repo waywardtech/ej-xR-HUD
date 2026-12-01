@@ -21,3 +21,5 @@ The Sensorium experiment includes opt-in relative image brightness, explicitly m
 An experimental local QR scanner recognizes only constrained project markers and can save a user-confirmed label. It is not biometric recognition or reliable identity verification. Browser tests use generated frames; physical-device acceptance remains open.
 
 Mission Log video capture is experimental and opt-in, with a visible indicator, bounded duration/size and manual download or discard. Browser and physical-device acceptance remain open.
+
+The image chart reports relative sampled frame and center RGB/brightness and distributions. The optional microphone chart shows uncalibrated overall audio level, not directional or center-point sound. Real hardware verification is pending.

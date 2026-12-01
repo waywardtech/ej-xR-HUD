@@ -43,3 +43,9 @@ To name an observed marker, type a label, confirm permission and select Save / U
 ## Mission Log video experiment
 
 Start a camera or simulation source, then choose Start recording. A fixed recording indicator appears in the interface and in each recorded eye. Stop recording to prepare a video, then explicitly download or discard it. Stopping the source or backgrounding the page also ends capture; a finished video stays only in page memory until downloaded, discarded or the page is closed. A pending video must be discarded before starting another. Capture is limited to 30 seconds and 50 MiB, uses only the composited display and has no audio track. Oversized or failed recordings are discarded. Format and availability depend on browser capabilities; no iPhone validation has been performed. Video may include camera subjects, marker labels and displayed telemetry: obtain consent and review it before sharing. No video is uploaded by the app.
+
+## Image and microphone charts
+
+Enable Light & color charts to view average RGB and relative brightness for the whole frame and a centered patch approximately one quarter of its width and height. The display includes 30 recent brightness samples and eight-bin brightness distributions: pink bars represent the frame and white bars represent the center. Readings come from the clean, downsampled image, not a calibrated light or color instrument; exposure and white balance affect them.
+
+The optional microphone meter is enabled separately after a source starts and requests microphone permission. It shows a short history of overall, uncalibrated RMS signal level; a single microphone cannot locate sound at the center of the view. No audio is recorded or transmitted by the app. STOP, backgrounding, track loss or Stop microphone releases the microphone. Video-only recordings may visually include displayed meter values.

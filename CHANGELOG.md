@@ -27,3 +27,7 @@ Added opt-in local QR worker, a sample project marker, explicit-consent local ma
 ## Unreleased — video recording experiment, 2026-12-01
 
 Added opt-in bounded video-only HUD capture, recording indicators and explicit download/discard. Physical-device compatibility and privacy acceptance remain unverified.
+
+## Unreleased — image and audio charts, 2026-12-01
+
+Added frame and center RGB, brightness histories and distributions, plus an explicitly enabled overall microphone RMS chart. All values are uncalibrated and the microphone does not provide direction.
