@@ -31,3 +31,7 @@ Added opt-in bounded video-only HUD capture, recording indicators and explicit d
 ## Unreleased — image and audio charts, 2026-12-01
 
 Added frame and center RGB, brightness histories and distributions, plus an explicitly enabled overall microphone RMS chart. All values are uncalibrated and the microphone does not provide direction.
+
+## Unreleased — object detection experiment, 2026-12-01
+
+Added opt-in local person/cat/general object detection, conditional boxes, worker lifecycle and fixture tests. Not validated on iPhone or real camera; it is not identity recognition or a safety system.

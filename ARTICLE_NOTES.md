@@ -39,3 +39,7 @@ The recording indicator screenshot at evidence/2026-12-01-recording-indicator.pn
 ## 2026-12-01 — image and audio chart evidence
 
 The screenshot evidence/2026-12-01-image-audio-charts.png uses the generated visual scene and a mocked microphone signal. It is not evidence of real-world microphone, camera or iPhone performance.
+
+## 2026-12-01 — object detector evidence
+
+The fixture screenshot evidence/2026-12-01-object-detection-fixture.png shows the public NASA astronaut photograph routed through a generated browser camera stream; the on-screen LIVE CAMERA wording refers to that synthetic stream, not a physical camera. It is not evidence of user, child or iPhone testing. The Chelsea cat fixture is CC0. See THIRD_PARTY.md for provenance.

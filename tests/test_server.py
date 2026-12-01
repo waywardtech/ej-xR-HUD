@@ -1,4 +1,5 @@
 import http.client
+import importlib.util
 import pathlib
 import socket
 import ssl
@@ -25,7 +26,7 @@ class PrivateServerTest(unittest.TestCase):
                 line = process.stdout.readline()
                 self.assertIn('Private test server', line)
                 context = ssl.create_default_context(cafile=str(cert))
-                for path, status in [('/', 200), ('/app.js', 200), ('/perception.js', 200), ('/recording.js', 200), ('/marker-worker.js', 200), ('/vendor/jsqr/jsQR.js', 200), ('/marker-demo.png', 200), ('/README.md', 404), ('/baseline.zip', 404), ('/cert.pem', 404)]:
+                for path, status in [('/', 200), ('/app.js', 200), ('/perception.js', 200), ('/recording.js', 200), ('/marker-worker.js', 200), ('/detector-worker.js', 200), ('/vendor/mediapipe/vision_bundle.mjs', 200), ('/vendor/mediapipe/wasm/vision_wasm_module_internal.js', 200), ('/vendor/mediapipe/wasm/vision_wasm_module_internal.wasm', 200), ('/models/efficientdet_lite0_float16.tflite', 200), ('/vendor/jsqr/jsQR.js', 200), ('/marker-demo.png', 200), ('/README.md', 404), ('/baseline.zip', 404), ('/cert.pem', 404)]:
                     connection = http.client.HTTPSConnection('127.0.0.1', port, context=context, timeout=5)
                     connection.request('GET', path)
                     response = connection.getresponse()
@@ -35,6 +36,12 @@ class PrivateServerTest(unittest.TestCase):
             finally:
                 process.terminate()
                 process.communicate(timeout=5)
+    def test_dev_server_module_and_wasm_types(self):
+        spec = importlib.util.spec_from_file_location('dev_server', ROOT/'scripts/dev_server.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        self.assertEqual(module.Handler.extensions_map['.mjs'], 'text/javascript')
+        self.assertEqual(module.Handler.extensions_map['.wasm'], 'application/wasm')
     def test_public_bind_rejected(self):
         result = subprocess.run(['python', str(ROOT/'scripts/https_server.py'), '--bind', '0.0.0.0', '--cert', 'unused', '--key', 'unused'], capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)

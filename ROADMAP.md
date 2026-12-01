@@ -31,3 +31,7 @@ Video-only composited recording is implemented behind explicit controls, with a 
 ## 2026-12-01 — image and sound charts
 
 Added whole-frame and center RGB/brightness histories and brightness distributions, plus an optional overall microphone RMS chart. These are uncalibrated and do not locate sound. Physical camera, microphone, iPhone, visual alignment and performance acceptance remain open.
+
+## 2026-12-01 — object detection experiment
+
+Opt-in local EfficientDet-Lite0 object detection has been integrated. Person and cat were detected in separate public photographic fixtures; a generated camera stream exercised the app path. Real camera, iPhone, optical, latency and varied-scene accuracy are untested. Real tracking, center dwell selection for detections, subject inset and separate face localization remain future work.

@@ -23,3 +23,5 @@ An experimental local QR scanner recognizes only constrained project markers and
 Mission Log video capture is experimental and opt-in, with a visible indicator, bounded duration/size and manual download or discard. Browser and physical-device acceptance remain open.
 
 The image chart reports relative sampled frame and center RGB/brightness and distributions. The optional microphone chart shows uncalibrated overall audio level, not directional or center-point sound. Real hardware verification is pending.
+
+The Life Forms experiment adds opt-in local object detection with estimated labels and conditional boxes. It has not established real-camera accuracy, subject tracking, live subject insets or face localization.

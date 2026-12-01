@@ -4,7 +4,7 @@ Experimental v0.1 RC2 candidate. **Not accepted for headset use.** iPhone, camer
 
 ## Run locally
 
-No packages are required for the application. With Python 3 installed, run `python -m http.server 49183 --bind 127.0.0.1` in this directory and open http://127.0.0.1:49183/ in a desktop browser. Choose **Simulated camera** for an offline demonstration. Choose a display mode and hide controls. STOP / CONTROLS stops the source and returns to setup. Camera permission is requested only after Start camera.
+No packages are required for the application. With Python 3 installed, run `python scripts/dev_server.py` in this directory and open http://127.0.0.1:49183/ in a desktop browser. Choose **Simulated camera** for an offline demonstration. Choose a display mode and hide controls. STOP / CONTROLS stops the source and returns to setup. Camera permission is requested only after Start camera.
 
 For the iPhone, use a private, trusted HTTPS server reachable on the local network. Ordinary LAN HTTP is not a secure camera context; localhost on the PC does not refer to the phone. The repository includes a private HTTPS test server; certificate trust setup is described in IPHONE_TESTING.md. Do not bypass browser certificate warnings. Open in Safari, start in handheld mode, grant camera access, and perform the adult checks in TESTING.md before considering a viewer. Rear-facing is a preference, not a guarantee: verify the actual camera and orientation.
 
@@ -12,7 +12,7 @@ For the iPhone, use a private, trusted HTTPS server reachable on the local netwo
 
 Two eyes receive the same monoscopic image. Scale controls fit versus crop; eye centres adjust symmetrically, vertical centre shifts both. Lens correction is an uncalibrated radial coefficient; grid and controls are aids, not a validated optical prescription. Natural colour bypasses red, noise, scanlines and bleed; resolution and optical settings remain active. Source, frame rates and unavailable sensors are labelled. Camera cadence is measured with video frame callbacks where supported, otherwise estimated from video time; render cadence is counted, not a latency measurement. Simulation cadence is simulated. A 750 ms stale-frame watchdog is best effort and runs only while the page can execute; operating system suspension can delay it. Camera interruption, backgrounding or graphics failure stops the session. Restart requires an explicit action.
 
-WebGL is required; unsupported devices show STOP. A clean video element remains separate from the degraded display. Optional project-marker scanning and relative image brightness are available; there is no object or face detection, biometric identity or external network service. An experimental video-only recording function is opt-in. This candidate is not a validated release. See ROADMAP.md and TESTING.md.
+WebGL is required; unsupported devices show STOP. A clean video element remains separate from the degraded display. Optional project-marker scanning and relative image brightness are available; experimental object detection is available; face localization, biometric identity and external inference services are not implemented. An experimental video-only recording function is opt-in. This candidate is not a validated release. See ROADMAP.md and TESTING.md.
 
 ## Development
 
@@ -24,7 +24,7 @@ Install Node dependencies with `npm ci`, then run `npm run test:all`. The browse
 
 ## Simulation lab
 
-The simulated camera includes an explicitly simulated moving target. Holding it near the center for two seconds selects it and opens a magnified simulated inset; moving out of the center clears it. This is scripted geometry, not object detection or tracking of camera imagery. Real camera perception remains unavailable. Refresh the private HTTPS page to load changes.
+The simulated camera includes an explicitly simulated moving target. Holding it near the center for two seconds selects it and opens a magnified simulated inset; moving out of the center clears it. This is scripted geometry, not object detection or tracking of camera imagery. The scripted target remains simulation-only; optional real-camera object detection is separate. Refresh the private HTTPS page to load changes.
 
 ## Local simulated memory and optical profile
 
@@ -49,3 +49,9 @@ Start a camera or simulation source, then choose Start recording. A fixed record
 Enable Light & color charts to view average RGB and relative brightness for the whole frame and a centered patch approximately one quarter of its width and height. The display includes 30 recent brightness samples and eight-bin brightness distributions: pink bars represent the frame and white bars represent the center. Readings come from the clean, downsampled image, not a calibrated light or color instrument; exposure and white balance affect them.
 
 The optional microphone meter is enabled separately after a source starts and requests microphone permission. It shows a short history of overall, uncalibrated RMS signal level; a single microphone cannot locate sound at the center of the view. No audio is recorded or transmitted by the app. STOP, backgrounding, track loss or Stop microphone releases the microphone. Video-only recordings may visually include displayed meter values.
+
+## Experimental local object detection
+
+With a live camera, enable **Local object detection**. A locally hosted MediaPipe runtime and EfficientDet-Lite0 model analyze reduced clean frames in a worker. Estimated class labels and confidence scores may be wrong; they are not identification, threat assessment, navigation or obstacle avoidance. Boxes are drawn only when lens correction is zero; at other settings, labels appear without boxes. Results are discarded when stale, and STOP releases the worker. The simulator does not pretend to run detection. No images are sent to a remote inference service.
+
+The model supports common COCO classes, including person and cat, but tests so far used only a few still-image fixtures through a generated camera stream. Real-camera accuracy, tracking, face localization, optical alignment, resource use and iPhone Safari compatibility are not established. The locally vendored model and runtime add about 22 MB to the project. See THIRD_PARTY.md and TESTING.md.
