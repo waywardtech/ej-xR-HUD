@@ -43,3 +43,7 @@ The screenshot evidence/2026-12-01-image-audio-charts.png uses the generated vis
 ## 2026-12-01 — object detector evidence
 
 The fixture screenshot evidence/2026-12-01-object-detection-fixture.png shows the public NASA astronaut photograph routed through a generated browser camera stream; the on-screen LIVE CAMERA wording refers to that synthetic stream, not a physical camera. It is not evidence of user, child or iPhone testing. The Chelsea cat fixture is CC0. See THIRD_PARTY.md for provenance.
+
+## 2026-12-01 — dwell and inset evidence
+
+The screenshot evidence/2026-12-01-dwell-inset-fixture.png uses the public NASA astronaut fixture in a generated camera stream and mocked detections. The LIVE CAMERA label describes that stream; the screenshot is not a physical-camera or real-model tracking observation. No user or participant image was captured.

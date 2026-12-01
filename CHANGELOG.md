@@ -35,3 +35,7 @@ Added frame and center RGB, brightness histories and distributions, plus an expl
 ## Unreleased — object detection experiment, 2026-12-01
 
 Added opt-in local person/cat/general object detection, conditional boxes, worker lifecycle and fixture tests. Not validated on iPhone or real camera; it is not identity recognition or a safety system.
+
+## Unreleased — session tracking, 2026-12-01
+
+Added experimental center dwell and a live inset driven by temporary same-class geometric association; fixed stale result timing. Not identity recognition or hardware-validated tracking.

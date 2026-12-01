@@ -13,3 +13,5 @@ The optional Mission Log captures the displayed video and HUD in memory only, wi
 Image charts process a low-resolution clean frame in memory and retain only a short in-memory history of aggregate values. Microphone samples and meter history are in memory and cleared when disabled or stopped. Browser and OS permission indicators may remain visible according to their own behavior.
 
 Opt-in object detection transfers reduced camera frames to a local Web Worker for inference with a locally hosted model. It does not intentionally upload or retain those frames. Detection outputs are temporary and cleared when stopped; the video recorder can capture visible labels if explicitly enabled. Object classification is not identity verification.
+
+Center selection uses ephemeral geometric tracks rather than identity. A selected object’s inset displays a natural-color crop of the current camera frame; it is not saved by the selection feature, but it can appear in a video the user explicitly records and downloads.

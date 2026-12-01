@@ -35,3 +35,7 @@ Added whole-frame and center RGB/brightness histories and brightness distributio
 ## 2026-12-01 — object detection experiment
 
 Opt-in local EfficientDet-Lite0 object detection has been integrated. Person and cat were detected in separate public photographic fixtures; a generated camera stream exercised the app path. Real camera, iPhone, optical, latency and varied-scene accuracy are untested. Real tracking, center dwell selection for detections, subject inset and separate face localization remain future work.
+
+## 2026-12-01 — session tracking and inset
+
+Basic geometry-based same-class session association, center dwell and a live inset have been added. They are not eye tracking or identity recognition, and can lose or switch subjects. Real-camera reliability, moving scenes, face localization, iPhone and hardware acceptance remain open.
