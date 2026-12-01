@@ -11,3 +11,7 @@ Added cancellable boot and optional locally reported speech voice, immediate vis
 ## Unreleased — simulation lab, 2026-11-30
 
 Added scripted simulated target dwell and inset, expiry/reset tests, and private HTTPS module serving. Real camera perception remains unavailable.
+
+## Unreleased — 2026-12-01
+
+Added local simulated label management, explicit optical-profile save/reset and a stronger STOP status. No real subject identification.

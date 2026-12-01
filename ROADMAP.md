@@ -11,3 +11,7 @@ RC2 adds a cancellable setup boot and optional locally reported synthesized voic
 ## Simulation lab — 2026-11-30
 
 A scripted simulated target exercises center dwell, expiry and an inset without a detection model. The simulation is not real-world detection, tracking or face localization. Optical and iPhone acceptance remain open before real-world perception is treated as reliable.
+
+## 2026-12-01 — memory interaction prototype
+
+A single simulated-target label can be stored, corrected and deleted locally; an optional optical profile can be saved and reset. No marker recognition, real subject identity, voice commands or real-world memory has been implemented.

@@ -19,3 +19,7 @@ The browser suite and Python HTTPS server tests are documented in TESTING.md. Al
 ## 2026-11-30
 
 The user reported that the private HTTPS server version looks great and proposed using it as the development testbed. This is a user-authored assessment of the earlier build, not a physical-device acceptance result. A generated desktop simulation screenshot is retained as evidence/2026-11-30-simulation-lab.png; it contains no live camera image or participant. No iPhone observation was captured.
+
+## 2026-12-01
+
+A synthetic UI screenshot of simulated label controls is retained at evidence/2026-12-01-memory-controls.png. It contains no live camera image or participant. No iPhone or participant observations were recorded.

@@ -15,3 +15,7 @@ Added a cancellable, restrained handheld boot sequence and opt-in browser speech
 ## 2026-11-30 â€” Private simulation lab
 
 User confirmed the private HTTPS testbed is useful and will handle iPhone setup separately. Added a simulation-only moving target, two-second center dwell, expiration/reset and magnified simulated inset. Six unit tests, nine Chromium integration tests and two Python server tests passed. Restarted the local HTTPS server to update its allowlist; certificate-verified requests for the page and new module returned 200. Windows desktop inspection was blocked by access denial; a headless Chromium screenshot was subsequently captured and inspected (evidence/2026-11-30-simulation-lab.png). No camera perception, iPhone validation or participant evidence was claimed.
+
+## 2026-12-01 — simulation memory and optical profile
+
+Added explicit local save, correction and deletion for one simulated-target label. Added explicit save/reset for the four optical controls with validation on restore and a conspicuous STOP status. Browser storage denial is reported. Six unit and fourteen Chromium tests passed; two HTTPS-server tests passed before the subsequent STOP-only UI change. Inspected a headless screenshot of the controls. The running private HTTPS server returned certificate-verified responses for updated assets. Real identification, markers, actual iPhone testing and optical acceptance remain open.

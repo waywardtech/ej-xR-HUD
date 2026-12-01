@@ -25,3 +25,7 @@ Install Node dependencies with `npm ci`, then run `npm run test:all`. The browse
 ## Simulation lab
 
 The simulated camera includes an explicitly simulated moving target. Holding it near the center for two seconds selects it and opens a magnified simulated inset; moving out of the center clears it. This is scripted geometry, not object detection or tracking of camera imagery. Real camera perception remains unavailable. Refresh the private HTTPS page to load changes.
+
+## Local simulated memory and optical profile
+
+Use the simulated target memory controls to save, change or delete a label for the scripted target. After selection the label appears on the simulated inset; it is never assigned to a real person or live-camera object. Use Save optical settings to keep the four optical sliders on this browser and origin; Reset removes that profile and restores defaults. Saved settings are not validated for any headset. Test alignment and comfort afresh. Browser data clearing can remove saved values.

@@ -28,3 +28,7 @@ A failure of a critical camera, optics or safety check blocks headset use. No ha
 ## Simulation lab â€” 2026-11-30
 
 Six Node unit tests passed, including dwell, reset and expiration; nine Chromium browser tests passed, including simulated selection, STOP reset and unavailability on a fake camera. Two HTTPS-server tests passed, including the new module allowlist. The running private server served the app and module with certificate verification (HTTP 200). Native desktop inspection was blocked by Windows desktop access; a headless Chromium screenshot of the simulated selected target was subsequently captured and inspected at evidence/2026-11-30-simulation-lab.png. The screenshot showed 6 FPS in software rendering, not an iPhone measurement. Desktop synthetic tests do not validate iPhone behavior.
+
+## 2026-12-01 — memory and optical settings
+
+Six unit tests and fourteen Chromium browser tests passed. New browser cases cover simulated label save/reload/correction/deletion, invalid input, denied storage, optical profile restore/reset and rejection of an out-of-range profile. The STOP alarm is asserted in the browser test. Two HTTPS-server tests passed before the STOP-only UI change; the running private HTTPS server returned verified 200 responses for the page and changed assets. A headless Chromium screenshot of the synthetic controls is in evidence/2026-12-01-memory-controls.png. No iPhone, live optical or human test was run.
