@@ -25,7 +25,7 @@ class PrivateServerTest(unittest.TestCase):
                 line = process.stdout.readline()
                 self.assertIn('Private test server', line)
                 context = ssl.create_default_context(cafile=str(cert))
-                for path, status in [('/', 200), ('/app.js', 200), ('/perception.js', 200), ('/marker-worker.js', 200), ('/vendor/jsqr/jsQR.js', 200), ('/marker-demo.png', 200), ('/README.md', 404), ('/baseline.zip', 404), ('/cert.pem', 404)]:
+                for path, status in [('/', 200), ('/app.js', 200), ('/perception.js', 200), ('/recording.js', 200), ('/marker-worker.js', 200), ('/vendor/jsqr/jsQR.js', 200), ('/marker-demo.png', 200), ('/README.md', 404), ('/baseline.zip', 404), ('/cert.pem', 404)]:
                     connection = http.client.HTTPSConnection('127.0.0.1', port, context=context, timeout=5)
                     connection.request('GET', path)
                     response = connection.getresponse()

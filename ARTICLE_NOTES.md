@@ -31,3 +31,7 @@ A headless synthetic screenshot is retained at evidence/2026-12-01-sensorium-sim
 ## 2026-12-01 — marker experiment
 
 The sample project marker and headless generated-camera screenshot evidence/2026-12-01-project-marker.png are synthetic; no person or live camera was recorded. No physical-device validation or participant reactions were captured.
+
+## 2026-12-01 — Mission Log evidence
+
+The recording indicator screenshot at evidence/2026-12-01-recording-indicator.png uses only the built-in simulated scene. Automated recording tests decoded generated video in memory; no real camera, participant or physical device was recorded.

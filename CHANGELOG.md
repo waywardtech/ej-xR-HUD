@@ -23,3 +23,7 @@ Added opt-in estimated relative image brightness and manually selected fictional
 ## Unreleased — project marker experiment, 2026-12-01
 
 Added opt-in local QR worker, a sample project marker, explicit-consent local marker labels and deletion. Marker association is not verified identity.
+
+## Unreleased — video recording experiment, 2026-12-01
+
+Added opt-in bounded video-only HUD capture, recording indicators and explicit download/discard. Physical-device compatibility and privacy acceptance remain unverified.

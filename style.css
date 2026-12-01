@@ -13,3 +13,5 @@
 #markerStatus,.marker-help{font-size:10px;letter-spacing:.06em;color:#dca18d;padding-top:8px}.marker-help a{color:#ffd4c3}
 
 .marker-consent{display:inline-flex;gap:5px;align-items:center;margin:6px}#markerMemoryStatus{color:#fff;min-height:1em}
+
+.recording{border:1px solid #71352c;margin:12px 0;padding:10px}.recording legend{font-size:11px;letter-spacing:.08em}.recording p,.recording span{font-size:11px}.recording a{display:inline-block;color:#fff;border:1px solid #9b4a3c;padding:10px;margin:3px}.recording button{margin:3px}button:disabled{opacity:.45;cursor:not-allowed}#recordIndicator{position:fixed;z-index:3;left:8px;top:8px;background:#931b17;color:#fff;border:1px solid white;padding:8px;font-weight:bold;font-size:12px}

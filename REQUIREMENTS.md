@@ -19,3 +19,5 @@ Browser integration coverage and private HTTPS setup are now available. A local-
 The Sensorium experiment includes opt-in relative image brightness, explicitly marked simulated or estimated, and static simulated fictional faults. It is not a lux sensor or a real danger classifier. No device validation is implied.
 
 An experimental local QR scanner recognizes only constrained project markers and can save a user-confirmed label. It is not biometric recognition or reliable identity verification. Browser tests use generated frames; physical-device acceptance remains open.
+
+Mission Log video capture is experimental and opt-in, with a visible indicator, bounded duration/size and manual download or discard. Browser and physical-device acceptance remain open.

@@ -23,3 +23,7 @@ Added opt-in relative image brightness and manually selected fictional faults. G
 ## 2026-12-01 — project marker prototype
 
 Local QR scanning and user-confirmed marker-label mappings are implemented as an experimental, copyable marker association. No face matching or identity verification is implemented. Tests used generated frames; physical camera, latency, iPhone Safari and subject consent workflows still require adult review. Person/cat/object detection, tracking, speech commands and recording remain future work.
+
+## 2026-12-01 — Mission Log experiment
+
+Video-only composited recording is implemented behind explicit controls, with a visible indicator, bounded capture and manual download/discard. Physical camera and iPhone format, performance, interruption and privacy acceptance are still untested. Exportable diagnostic reports and demonstration footage are not implemented.
