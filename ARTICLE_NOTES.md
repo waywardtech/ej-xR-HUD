@@ -23,3 +23,7 @@ The user reported that the private HTTPS server version looks great and proposed
 ## 2026-12-01
 
 A synthetic UI screenshot of simulated label controls is retained at evidence/2026-12-01-memory-controls.png. It contains no live camera image or participant. No iPhone or participant observations were recorded.
+
+## 2026-12-01 — Sensorium evidence
+
+A headless synthetic screenshot is retained at evidence/2026-12-01-sensorium-simulated.png. It includes no live camera content or participant. The shown frame rate is an observation of a software-rendered test, not a device benchmark. No new participant statements were collected.

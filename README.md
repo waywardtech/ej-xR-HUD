@@ -29,3 +29,7 @@ The simulated camera includes an explicitly simulated moving target. Holding it 
 ## Local simulated memory and optical profile
 
 Use the simulated target memory controls to save, change or delete a label for the scripted target. After selection the label appears on the simulated inset; it is never assigned to a real person or live-camera object. Use Save optical settings to keep the four optical sliders on this browser and origin; Reset removes that profile and restores defaults. Saved settings are not validated for any headset. Test alignment and comfort afresh. Browser data clearing can remove saved values.
+
+## Relative light and fictional faults
+
+Relative light is opt-in. With a source running, the app samples a 32×18 copy of the clean source at most once per second and displays a 0–100 weighted RGB brightness estimate. Camera exposure, color processing and scene content affect the result; it is not lux or a calibrated light meter. Simulation is explicitly labelled SIM; a camera reading is labelled EST. It clears when the session stops, is not recorded, and a readback failure disables the feature. Fictional fault choices are manually selected, clearly labelled SIMULATED FAULT, and do not assess people or danger.

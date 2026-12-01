@@ -15,3 +15,7 @@ A scripted simulated target exercises center dwell, expiry and an inset without 
 ## 2026-12-01 — memory interaction prototype
 
 A single simulated-target label can be stored, corrected and deleted locally; an optional optical profile can be saved and reset. No marker recognition, real subject identity, voice commands or real-world memory has been implemented.
+
+## 2026-12-01 — Sensorium experiments
+
+Added opt-in relative image brightness and manually selected fictional faults. GPS, orientation, calibrated range, real person/cat/object detection, face localization and actual threat classification are not implemented. The reading is not lux and changes with automatic exposure and image processing.

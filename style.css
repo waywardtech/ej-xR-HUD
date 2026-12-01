@@ -7,3 +7,5 @@
 .calibration-actions{margin-top:12px}.calibration-actions span{font-size:11px;color:#fff;margin-left:8px}.calibration-actions button{margin:3px}
 
 #status.alarm{background:#951c16;color:white;border:2px solid #fff;padding:12px;font-size:16px;margin-top:8px}
+
+#lightStatus{font-size:10px;letter-spacing:.08em;color:#dca18d;padding-top:8px}

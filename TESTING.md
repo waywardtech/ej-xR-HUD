@@ -32,3 +32,7 @@ Six Node unit tests passed, including dwell, reset and expiration; nine Chromium
 ## 2026-12-01 — memory and optical settings
 
 Six unit tests and fourteen Chromium browser tests passed. New browser cases cover simulated label save/reload/correction/deletion, invalid input, denied storage, optical profile restore/reset and rejection of an out-of-range profile. The STOP alarm is asserted in the browser test. Two HTTPS-server tests passed before the STOP-only UI change; the running private HTTPS server returned verified 200 responses for the page and changed assets. A headless Chromium screenshot of the synthetic controls is in evidence/2026-12-01-memory-controls.png. No iPhone, live optical or human test was run.
+
+## 2026-12-01 — Sensorium prototype
+
+Seven Node unit tests, eighteen Chromium browser tests and two Python HTTPS-server tests passed. Tests exercise synthetic RGB values, simulated-source labelling, a generated red camera stream, display-filter independence, STOP reset, readback failure and fictional-fault opt-in. The initial fake-camera test failed after its static canvas stopped producing frames and the stale-frame watchdog correctly stopped the session; the fixture was updated to draw continuously and the full suite passed. Certificate-verified HTTPS returned the updated HTML and JS assets. A headless screenshot was inspected at evidence/2026-12-01-sensorium-simulated.png. Its low software-rendered FPS is not a device benchmark. No physical camera, lux calibration, iPhone or optical validation was performed.

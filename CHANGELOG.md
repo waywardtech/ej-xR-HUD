@@ -15,3 +15,7 @@ Added scripted simulated target dwell and inset, expiry/reset tests, and private
 ## Unreleased — 2026-12-01
 
 Added local simulated label management, explicit optical-profile save/reset and a stronger STOP status. No real subject identification.
+
+## Unreleased — Sensorium experiment, 2026-12-01
+
+Added opt-in estimated relative image brightness and manually selected fictional faults. Both have explicit source/simulation labels. No real threat classification or lux measurement.
