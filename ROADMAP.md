@@ -7,3 +7,7 @@
 - **0.5 Mission Logs:** opt-in recording and export, visible indicator, consent and review.
 
 RC2 adds a cancellable setup boot and optional locally reported synthesized voice, as well as browser tests and an allowlisted private HTTPS server. These do not replace the outstanding iPhone, physical optics, interruption and latency checks. Later versions remain unimplemented pending a stable optical baseline.
+
+## Simulation lab — 2026-11-30
+
+A scripted simulated target exercises center dwell, expiry and an inset without a detection model. The simulation is not real-world detection, tracking or face localization. Optical and iPhone acceptance remain open before real-world perception is treated as reliable.

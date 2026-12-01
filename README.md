@@ -21,3 +21,7 @@ Node 20+ runs `npm test`. Python serves the static files. No npm install or buil
 ## Browser and private iPhone testing
 
 Install Node dependencies with `npm ci`, then run `npm run test:all`. The browser suite uses the installed Google Chrome at `C:/Program Files/Google/Chrome/Application/chrome.exe`; set `CHROME_PATH` to another Chromium executable when necessary. Python server tests: `python -m unittest discover -s tests -p test_server.py -v` (the TLS test uses Git for Windows OpenSSL and skips if absent). See [IPHONE_TESTING.md](IPHONE_TESTING.md) for the private HTTPS workflow and certificate trust implications. The optional boot button runs in setup; speech is off by default and only uses a voice reported as local by the browser. Browser-provided voice availability varies.
+
+## Simulation lab
+
+The simulated camera includes an explicitly simulated moving target. Holding it near the center for two seconds selects it and opens a magnified simulated inset; moving out of the center clears it. This is scripted geometry, not object detection or tracking of camera imagery. Real camera perception remains unavailable. Refresh the private HTTPS page to load changes.

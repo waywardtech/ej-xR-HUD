@@ -5,3 +5,5 @@ A single getUserMedia video element is the clean camera source. A simulated canv
 Lens settings are experimental and do not correct the full optical pipeline or validate a specific headset. WebGL has no fallback; native iOS has not been evaluated on measured evidence. No external packages or network calls are used by the app.
 
 The private Python HTTPS server serves an explicit asset allowlist and rejects public and wildcard bind addresses. It does not authenticate local clients. Boot is a cancellable setup-only state; optional speech chooses only voices reported as local by the browser.
+
+A simulation-only observation source supplies normalized coordinates for a drawn moving target. A small dwell selector expires stale observations, resets when a target leaves the center or changes, and drives a simulated inset. It never reads camera pixels and is cleared on STOP or source change. The HTTPS asset allowlist includes its module. There is no model, inference, identity or real subject tracker.

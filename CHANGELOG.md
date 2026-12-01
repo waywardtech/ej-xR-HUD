@@ -7,3 +7,7 @@ Recovered v0.1-dev from Drive; retained unchanged. Added WebGL monoscopic single
 ## 0.1 RC2 candidate — 2026-11-29
 
 Added cancellable boot and optional locally reported speech voice, immediate visual blanking on STOP, eight automated Chromium integration scenarios, and a private allowlisted HTTPS test server. Two server tests pass. iPhone trust provisioning and physical acceptance remain outstanding.
+
+## Unreleased — simulation lab, 2026-11-30
+
+Added scripted simulated target dwell and inset, expiry/reset tests, and private HTTPS module serving. Real camera perception remains unavailable.

@@ -1,6 +1,6 @@
 # Article notes and evidence
 
-The project charter records Ellis’s idea to adapt a cardboard viewer after exposure to Dyptik. Treat that as project history, not a verbatim quotation. The intended feature article remains unpublished. Preserve original evidence privately and obtain parental review and the child’s assent before sharing.
+The project charter records Ellisâ€™s idea to adapt a cardboard viewer after exposure to Dyptik. Treat that as project history, not a verbatim quotation. The intended feature article remains unpublished. Preserve original evidence privately and obtain parental review and the childâ€™s assent before sharing.
 
 ## Evidence manifest
 
@@ -15,3 +15,7 @@ For future assets record time, creator, build/commit, subjects, consent, rights,
 ## 2026-11-29 continuation
 
 The browser suite and Python HTTPS server tests are documented in TESTING.md. All imagery used in those tests is generated; no photos, audio, personal data or physical-device screenshots were captured. No new participant statements were collected.
+
+## 2026-11-30
+
+The user reported that the private HTTPS server version looks great and proposed using it as the development testbed. This is a user-authored assessment of the earlier build, not a physical-device acceptance result. A generated desktop simulation screenshot is retained as evidence/2026-11-30-simulation-lab.png; it contains no live camera image or participant. No iPhone observation was captured.

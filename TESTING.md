@@ -1,6 +1,6 @@
 # Testing and acceptance
 
-## Automated results — 2026-11-29
+## Automated results â€” 2026-11-29
 
 Windows, Node 24.15.0: `npm test`: **3 passed, 0 failed** (watchdog boundary, fit math, rate arithmetic). `node --check app.js` and `node --check core.js`: passed. Initial unit test failed due to exact floating point equality; adjusted assertion tolerance and reran successfully. These tests do not simulate browser camera lifecycle or prove safety.
 
@@ -8,7 +8,7 @@ Windows, Node 24.15.0: `npm test`: **3 passed, 0 failed** (watchdog boundary, fi
 
 Chrome on Windows, localhost, simulated source: app loaded, simulation displayed, hiding controls worked, STOP / CONTROLS returned setup with STOP message. WebGL simulation rendered slowly (about 8 FPS shown in one observation); this is not a device benchmark. Screenshot was inspected interactively but not saved. Initial port 8765 reached an unrelated service and returned 501; rerun on 49183 reached the app. All other combinations remain untested.
 
-## Adult physical acceptance — all NOT RUN
+## Adult physical acceptance â€” all NOT RUN
 
 Record build commit, iPhone model, iOS, Safari version, headset model, lighting, settings and evidence. Adult seated; no walking. Child use only after parent review and manufacturer age/fit guidance.
 
@@ -21,6 +21,10 @@ Record build commit, iPhone model, iOS, Safari version, headset model, lighting,
 
 A failure of a critical camera, optics or safety check blocks headset use. No hardware measurements or participant observations have been recorded.
 
-## RC2 automated results — 2026-11-29
+## RC2 automated results â€” 2026-11-29
 
 `npm run test:all`: three core tests and eight Chromium browser tests passed. Browser camera tests use generated canvas streams and injected faults; they are not physical camera, Safari or iPhone tests. `python -m unittest discover -s tests -p test_server.py -v`: two passed, including a certificate-verified TLS connection to loopback, allowlist checks and rejection of a public bind. Tested with Node 24.15.0, Python 3.11.9, installed Windows Chrome and Git for Windows OpenSSL. See IPHONE_TESTING.md for private HTTPS preparation.
+
+## Simulation lab â€” 2026-11-30
+
+Six Node unit tests passed, including dwell, reset and expiration; nine Chromium browser tests passed, including simulated selection, STOP reset and unavailability on a fake camera. Two HTTPS-server tests passed, including the new module allowlist. The running private server served the app and module with certificate verification (HTTP 200). Native desktop inspection was blocked by Windows desktop access; a headless Chromium screenshot of the simulated selected target was subsequently captured and inspected at evidence/2026-11-30-simulation-lab.png. The screenshot showed 6 FPS in software rendering, not an iPhone measurement. Desktop synthetic tests do not validate iPhone behavior.
