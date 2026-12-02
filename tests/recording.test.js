@@ -5,7 +5,7 @@ let originals,tracks,draws;
 class FakeRecorder {
   static isTypeSupported(){return true}
   constructor(stream,options){this.stream=stream;this.mimeType=options.mimeType;this.state='inactive'}
-  start(){this.state='recording'}
+  start(){this.state='recording';this.onstart?.()}
   stop(){this.state='inactive';this.onstop()}
   chunk(size){this.ondataavailable({data:new Blob([new Uint8Array(size)])})}
 }
@@ -14,3 +14,7 @@ after(()=>{globalThis.document=originals.document;globalThis.MediaRecorder=origi
 test('composites both canvases and yields video on explicit stop',()=>{tracks=[];draws=[];let ready;const r=new HudRecorder({onReady:b=>{ready=b}});r.start(100,50);r.frame('scene','hud');assert.equal(draws.length,2);r.recorder.chunk(10);r.stop();assert.equal(ready.size,10);assert.equal(tracks[0].stopped,true);assert.equal(r.busy,false)});
 test('discard oversized recordings',()=>{tracks=[];draws=[];let ready='pending',status='';const r=new HudRecorder({maxBytes:5,onReady:b=>{ready=b},onStatus:s=>{status=s}});r.start(100,50);r.recorder.chunk(6);assert.equal(ready,null);assert.match(status,/DISCARDED/);assert.equal(tracks[0].stopped,true)});
 test('duration limit stops capture',async()=>{tracks=[];draws=[];let ready='pending';const r=new HudRecorder({maxDuration:20,onReady:b=>{ready=b}});r.start(100,50);await new Promise(resolve=>setTimeout(resolve,60));assert.equal(ready,null);assert.equal(tracks[0].stopped,true)});
+
+test('recording time advances during capture and freezes after stop',async()=>{tracks=[];draws=[];const r=new HudRecorder();r.start(100,50);await new Promise(resolve=>setTimeout(resolve,40));assert.ok(r.elapsedSeconds>=.02);r.stop();const ended=r.elapsedSeconds;await new Promise(resolve=>setTimeout(resolve,40));assert.equal(r.elapsedSeconds,ended)});
+
+test('stop before encoder start freezes capture and finalizes once started',async()=>{tracks=[];draws=[];const r=new HudRecorder();const original=FakeRecorder.prototype.start;FakeRecorder.prototype.start=function(){this.state='recording'};try{r.start(100,50);const active=r.recorder;r.frame('scene','hud');r.stop();assert.equal(r.recording,false);assert.equal(r.busy,true);r.frame('new scene','new hud');assert.equal(draws.length,2);active.onstart();assert.equal(draws.length,3);await new Promise(resolve=>setTimeout(resolve,400));assert.equal(r.busy,false);assert.equal(tracks[0].stopped,true)}finally{FakeRecorder.prototype.start=original}});

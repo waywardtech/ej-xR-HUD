@@ -55,3 +55,7 @@ Added opt-in local BlazeFace face localization, face-only boxes/count, no identi
 ## 2026-12-01 — local recording review
 
 Added an in-page video preview which shares the temporary download URL and releases it on discard. Reworked browser verification to wait for composited frames and inspect playback. Full tests passed, but a concurrent stress run still yielded an empty recording in one of five repeats, so the underlying intermittent issue is not claimed fixed. Restarted the private HTTPS testbed and verified assets against its local CA.
+
+## 2026-12-01 — recorder startup investigation
+
+A concurrent stress failure showed MediaRecorder start, zero-byte data and stop events delivered together after the stop request, with composed frames drawn beforehand. The recorder now freezes the composite immediately on a stop request made before the start event, waits for startup, redraws the frozen image and finalizes after a brief delay; a five-second fallback prevents indefinite waiting. Added a recording timer and test-only event and canvas sampling diagnostics. One of two initial concurrent repeats still produced a black nonempty video after this change; a subsequent six instrumented concurrent repeats passed. The complete 48-test browser run, 17 unit tests and three server tests passed. The intermittent recording issue is not considered resolved; physical devices were not tested.

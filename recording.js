@@ -2,7 +2,7 @@
 export class HudRecorder {
   constructor({onStatus,onReady,maxDuration=30000,maxBytes=50*1024*1024}={}) {
     this.onStatus=onStatus||(()=>{});this.onReady=onReady||(()=>{});this.maxDuration=maxDuration;this.maxBytes=maxBytes;
-    this.canvas=document.createElement('canvas');this.context=this.canvas.getContext('2d',{alpha:false});this.recorder=null;this.stream=null;this.parts=[];this.total=0;this.failed=false;this.timer=null;
+    this.canvas=document.createElement('canvas');this.context=this.canvas.getContext('2d',{alpha:false});this.recorder=null;this.stream=null;this.parts=[];this.total=0;this.failed=false;this.timer=null;this.startedAt=null;this.endedAt=null;this.startedEvent=false;this.stopRequested=false;this.stopTimer=null;
   }
   start(width,height) {
     if(this.recorder)throw Error('Recording is already active or finishing');
@@ -14,15 +14,17 @@ export class HudRecorder {
       const preferred=['video/webm;codecs=vp8','video/mp4','video/webm','video/webm;codecs=vp9'];
       const type=typeof MediaRecorder.isTypeSupported==='function'?preferred.find(x=>MediaRecorder.isTypeSupported(x)):undefined;
       this.recorder=type?new MediaRecorder(this.stream,{mimeType:type}):new MediaRecorder(this.stream);
-      const active=this.recorder;this.parts=[];this.total=0;this.failed=false;
+      const active=this.recorder;this.parts=[];this.total=0;this.failed=false;this.startedEvent=false;this.stopRequested=false;
+      active.onstart=()=>{this.startedEvent=true;if(this.stopRequested&&active.state!=='inactive'){clearTimeout(this.stopTimer);this.stopTimer=setTimeout(()=>{if(active.state!=='inactive')active.stop()},300);try{this.context.drawImage(this.canvas,0,0)}catch{this.failed=true;this.onStatus('RECORDING FAILED — DISCARDED')}}};
       active.ondataavailable=e=>{if(e.data?.size){this.total+=e.data.size;if(this.total>this.maxBytes){this.failed=true;this.onStatus('RECORDING TOO LARGE — DISCARDED');this.stop()}else if(!this.failed)this.parts.push(e.data)}};
       active.onerror=()=>{this.failed=true;this.onStatus('RECORDING FAILED — DISCARDED');this.stop()};
-      active.onstop=()=>{clearTimeout(this.timer);this.stream?.getTracks().forEach(t=>t.stop());this.stream=null;this.recorder=null;const blob=!this.failed&&this.parts.length?new Blob(this.parts,{type:active.mimeType||'video/webm'}):null;this.parts=[];this.onReady(blob)};
-      active.start(1000);this.timer=setTimeout(()=>{this.onStatus('RECORDING TIME LIMIT — FINISHING');this.stop()},this.maxDuration);this.onStatus('RECORDING · VIDEO ONLY');
+      active.onstop=()=>{if(this.endedAt===null)this.endedAt=performance.now();clearTimeout(this.timer);clearTimeout(this.stopTimer);this.stream?.getTracks().forEach(t=>t.stop());this.stream=null;this.recorder=null;const blob=!this.failed&&this.parts.length?new Blob(this.parts,{type:active.mimeType||'video/webm'}):null;this.parts=[];this.onReady(blob)};
+      active.start(1000);this.startedAt=performance.now();this.endedAt=null;this.timer=setTimeout(()=>{this.onStatus('RECORDING TIME LIMIT — FINISHING');this.stop()},this.maxDuration);this.onStatus('RECORDING · VIDEO ONLY');
     } catch(e) {this.stream?.getTracks().forEach(t=>t.stop());this.stream=null;this.recorder=null;throw e}
   }
-  frame(scene,hud){if(!this.recorder||this.recorder.state!=='recording')return;this.context.drawImage(scene,0,0,this.canvas.width,this.canvas.height);this.context.drawImage(hud,0,0,this.canvas.width,this.canvas.height)}
-  stop(){if(this.recorder&&this.recorder.state!=='inactive'){clearTimeout(this.timer);this.recorder.stop()}}
-  get recording(){return this.recorder?.state==='recording'}
+  frame(scene,hud){if(!this.recorder||this.recorder.state!=='recording'||this.stopRequested)return;this.context.drawImage(scene,0,0,this.canvas.width,this.canvas.height);this.context.drawImage(hud,0,0,this.canvas.width,this.canvas.height)}
+  stop(){if(this.recorder&&this.recorder.state!=='inactive'&&!this.stopRequested){this.endedAt=performance.now();this.stopRequested=true;clearTimeout(this.timer);const active=this.recorder;if(this.startedEvent)active.stop();else this.stopTimer=setTimeout(()=>{if(active.state!=='inactive')active.stop()},5000)}}
+  get elapsedSeconds(){return this.startedAt===null?0:Math.max(0,Math.min(this.maxDuration/1000,((this.endedAt??performance.now())-this.startedAt)/1000))}
+  get recording(){return this.recorder?.state==='recording'&&!this.stopRequested}
   get busy(){return this.recorder!==null}
 }

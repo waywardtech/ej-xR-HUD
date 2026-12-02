@@ -68,3 +68,7 @@ Face-specific tests passed on the actual local model and NASA astronaut fixture,
 ## 2026-12-01 — recording review and repeat runs
 
 The recording browser check now waits for 15 composed frames and looks for scene pixels during playback rather than relying on a single seek. The new preview is checked for visibility, opacity, width and discard. The full run passed 15 unit and 48 browser tests, and three private-server tests passed. In a concurrent stress repeat, four recordings passed and one produced an empty recording; a further focused run passed. The revised check reduces timing sensitivity but does not resolve the empty recording issue. HTTPS assets were fetched using the local CA. No physical camera or iPhone was tested.
+
+## 2026-12-01 — recording startup race and timer
+
+A reproduced empty recording emitted its start event after the stop request, then a zero-byte data event. Unit coverage now checks that stop before start freezes subsequent scene input, finalizes and releases the track; it also checks elapsed time freezes on stop. The timer is exercised in the recording browser test. The full suite passed 48 browser, 17 unit and three server tests. Under concurrent load an initial repeat passed and another returned a nonempty black video; six later instrumented repeats passed. Diagnostics include browser recorder events and sampled composite pixels on failure. This does not establish that recording is reliable or establish physical-device behavior.

@@ -51,3 +51,7 @@ An opt-in local short-range face detector now estimates locations without identi
 ## 2026-12-01 — Mission Log review
 
 Finished clips can now be reviewed in a local player before download or discard. Intermittent empty recordings remain unresolved under headless test load; target-device behavior is unverified.
+
+## 2026-12-01 — recording time and startup handling
+
+Mission Log now shows elapsed recording time and handles a stop requested before encoder startup by freezing the current composite and using bounded finalization. Black recordings remain possible in headless stress tests; physical camera and iPhone recording remain unverified.

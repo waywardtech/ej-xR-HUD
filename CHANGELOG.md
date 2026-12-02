@@ -51,3 +51,7 @@ Added opt-in local face locations with bounded worker and STOP handling; no iden
 ## Unreleased — recording review
 
 Added local in-page playback for recorded video and improved the timing and decoding checks in the browser test. An empty recording was still observed under concurrent test load; recording reliability remains under investigation.
+
+## Unreleased — recording timer and startup race
+
+Added elapsed recording time in the Mission Log and HUD. A stop requested before the recorder start event now freezes capture while startup completes, with a bounded fallback. A black recording still occurred in a concurrent stress run; reliability remains under investigation.
