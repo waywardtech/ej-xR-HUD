@@ -75,3 +75,7 @@ Filed sounds now expose their stored trigger waveform in the panel without playb
 ## 2026-12-02 — recording recovery
 
 Recording finalization now has a bounded timeout and stale-event guards, and the panel offers a user-initiated 640-pixel retry after a timeout. These recovery controls do not establish reliable encoder startup or physical-device support.
+
+## 2026-12-02 — Cardboard and recorder startup
+
+Added a two-eye portrait warning and opt-in lower-resolution rendering. Startup reduces render cadence while the encoder initializes and has a cancellable 20-second timeout. A heavily loaded synthetic run still timed out; Cardboard fit, alignment, comfort, iPhone and physical performance remain open.

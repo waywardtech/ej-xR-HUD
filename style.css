@@ -33,3 +33,5 @@
 #snapshotPreview:not([hidden]) { display: block; width: min(100%, 480px); height: auto; margin: .75rem 0; background: #100706; }
 
 #filedSoundWaveform{position:static;display:block;width:min(100%,320px);height:60px;background:#140706;border:1px solid #9b4a3c}
+
+#orientationStatus{color:#fff2cb;background:#673318;border:1px solid #f7c994;padding:10px;font-weight:bold;font-size:12px}

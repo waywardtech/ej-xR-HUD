@@ -104,3 +104,9 @@ Final ordinary regression: 21 unit tests, 53 browser tests and three server test
 A unit test simulates a missing stop event and verifies track release, discarded output and immunity to late callbacks after a new recording starts. A second checks stop exceptions. Browser tests simulate startup and stop timeouts, confirm no automatic retry or retry while the source is stopped, and verify the user can explicitly retry at 640 pixels. Concurrent synthetic testing passed 3/3 at 640 pixels and 1/2 at 960 pixels before the 960 sequence stopped on a startup timeout. These small runs do not establish the cause or validate hardware.
 
 Final ordinary regression: 23 unit tests, 55 browser tests and three server tests passed. Automated browser tests used synthetic sources; updated HTTPS assets were separately verified against the local CA.
+
+## 2026-12-02 — Cardboard and startup load
+
+Synthetic browser coverage checks the lower-resolution setting only affects two-eye mode, a portrait warning is drawn in both eyes and cleared in landscape, the two-eye snapshot has content in each half, and startup rendering is limited without clearing the HUD on skipped frames. A primed-first-frame trial failed under concurrent load and was reverted. With a 20-second startup timeout and temporarily reduced startup rendering, five of six two-eye 640-pixel recordings passed; one timed out while another browser test was also running. These runs do not establish that the timeout is fixed or Cardboard optics, comfort or phone performance. The private HTTPS assets were verified with the local CA in Python; headless Chrome did not trust the CA by default, so automated browser checks used the local HTTP harness without bypassing certificate validation.
+
+Final ordinary regression: 23 unit tests, 59 browser tests and three server tests passed. The concurrent startup timeout described above remains unresolved.

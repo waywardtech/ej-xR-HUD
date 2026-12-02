@@ -1,6 +1,6 @@
 // Composited, video-only capture. No media is saved until the user downloads it.
 export class HudRecorder {
-  constructor({onStatus,onReady,maxDuration=30000,maxBytes=50*1024*1024,startTimeout=10000,finishTimeout=5000}={}) {
+  constructor({onStatus,onReady,maxDuration=30000,maxBytes=50*1024*1024,startTimeout=20000,finishTimeout=5000}={}) {
     this.onStatus=onStatus||(()=>{});this.onReady=onReady||(()=>{});this.maxDuration=maxDuration;this.maxBytes=maxBytes;this.startTimeout=startTimeout;this.finishTimeout=finishTimeout;
     this.canvas=document.createElement('canvas');this.context=this.canvas.getContext('2d',{alpha:false});this.recorder=null;this.stream=null;this.parts=[];this.total=0;this.failed=false;this.timer=null;this.startedAt=null;this.endedAt=null;this.startedEvent=false;this.stopRequested=false;this.startTimer=null;this.stopTimer=null;this.finishRecording=null;this.lastFrameAt=-Infinity;
   }

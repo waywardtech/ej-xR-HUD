@@ -75,3 +75,7 @@ Selecting a filed fictional sound shows its stored trigger waveform without play
 ## Unreleased — recording recovery
 
 Added bounded cleanup if the recorder never delivers its stop event, guards against late callbacks affecting a subsequent recording, and an explicit retry at 640 pixels after startup or finish timeout. Encoder startup under load remains unresolved.
+
+## Unreleased — Cardboard controls and startup load
+
+Added a portrait-to-landscape cue in both eyes and an optional lower-resolution two-eye rendering setting. Recording startup temporarily reduces render work and waits up to 20 seconds. A concurrent synthetic run still timed out, so encoder startup is not considered fixed; hardware and optics remain unvalidated.
