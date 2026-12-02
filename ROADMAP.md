@@ -59,3 +59,7 @@ Mission Log now shows elapsed recording time and handles a stop requested before
 ## 2026-12-01 — Mission Snapshot
 
 Added a local PNG capture and review workflow. Physical camera, iPhone performance and actual user consent workflow remain unverified. A single-frame stress recording demonstrated a playback-test defect, while empty or very short recordings remain open.
+
+## 2026-12-01 — recording startup clarity
+
+Added selectable recording limits and a distinct startup state. The clock begins after the browser reports startup, and stopping before then cancels rather than presenting a very short clip. Startup timeouts under load and physical-device behavior remain open.

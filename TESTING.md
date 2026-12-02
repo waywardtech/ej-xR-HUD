@@ -78,3 +78,9 @@ A reproduced empty recording emitted its start event after the stop request, the
 The snapshot browser checks decode a simulated PNG and verify download/discard, source STOP and delayed-callback cancellation. The synthetic single-frame WebM fixture was captured from a stress run and independently decoded with ffmpeg; it contains a red HUD frame. The browser playback check now samples loaded data before playback can finish and includes that regression fixture. Concurrent stress also reproduced empty recordings whose start event arrived after the five-second fallback. A unit check covers explicit startup-timeout status and discard. Frame delivery, empty recordings and target-device behavior remain open.
 
 Final regression for this change: 18 unit tests, 51 browser tests and three private-server tests passed. These results do not resolve the separate concurrent-load empty or very-short recording failures.
+
+## 2026-12-01 — startup state and multiple frames
+
+Unit and browser tests cover cancel during delayed startup, ignored late start, the startup watchdog, and elapsed time beginning only after startup. Recording browser coverage now requires two decoded frames and verifies a single-frame fixture fails that criterion, while checking the selected 10-second limit. In concurrent stress two processes each passed two recordings then timed out waiting for recording startup. A passing ordinary run does not establish reliable capture under load or on iPhone.
+
+Final verification for this change: 19 unit tests passed, 52 browser tests passed in the ordinary run, and three server tests passed. Browser automation used synthetic sources and the local test harness; private HTTPS assets were separately checked with the local certificate authority.

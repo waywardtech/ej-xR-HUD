@@ -59,3 +59,7 @@ Added elapsed recording time in the Mission Log and HUD. A stop requested before
 ## Unreleased — local snapshots and recorder diagnostics
 
 Added local HUD snapshot preview, download and discard with pending capture cancellation. Improved startup-timeout reporting. A synthetic one-frame recording showed that one black-pixel test failure was caused by sampling after playback ended; empty or extremely short clips remain unresolved.
+
+## Unreleased — recording startup and limits
+
+Recording now shows startup separately, begins its clock after encoder startup, cancels an early stop, and offers 10-, 20- and 30-second limits. Tests check for multiple decoded frames; startup can still time out under concurrent load.
