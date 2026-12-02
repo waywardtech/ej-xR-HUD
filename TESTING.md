@@ -90,3 +90,11 @@ Final verification for this change: 19 unit tests passed, 52 browser tests passe
 A unit test checks the 15 fps compositing cap; another checks the selected size and aspect ratio. The recording browser check selects 640 pixels, verifies the resulting track width and requires two decoded frames. Two simultaneous four-run sequences passed all eight synthetic checks. Prior stress runs used a different output size and failed on startup, so this small, non-controlled comparison does not establish the cause of the earlier failures or target-device reliability. The private HTTPS assets were checked separately using the local CA.
 
 Final verification: 21 unit tests, 52 browser tests and three server tests passed. The separate eight-run concurrent check used synthetic scenes and the lower-load size.
+
+## 2026-12-02 — filed waveform and recording sizes
+
+The filed-sound browser test uses two locally seeded fictional waveform snapshots, verifies selection changes the canvas without starting audio, and checks deletion clears or updates the view. The recording test accepts RECORDING_TEST_SIZE (640, 960, or 1280); output is also bounded by viewport size. In a concurrent mixed-size run 960 timed out on its first recording and 1280 passed three at a 1000-pixel viewport. This is not sufficient to compare sizes or resolve startup reliability.
+
+Three subsequent 960-pixel recordings passed while the full browser suite was running. The earlier startup timeout remains unresolved.
+
+Final ordinary regression: 21 unit tests, 53 browser tests and three server tests passed. Browser checks used synthetic sources; HTTPS assets were separately verified with the local CA.

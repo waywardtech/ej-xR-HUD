@@ -67,3 +67,7 @@ Recording now shows startup separately, begins its clock after encoder startup, 
 ## Unreleased — lower-load recording
 
 Added selectable 640, 960 and 1280 pixel recording size limits and limited recorder compositing to at most 15 frames per second. Eight concurrent synthetic recording checks passed at 640 pixels; reliability on target devices remains unverified.
+
+## Unreleased — filed sound waveform
+
+Selecting a filed fictional sound shows its stored trigger waveform without playing the clip. The graphic is a short trigger snapshot, and the label remains randomly assigned.

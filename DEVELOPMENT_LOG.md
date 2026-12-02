@@ -71,3 +71,9 @@ Changed the recorder to report STARTING until MediaRecorder onstart, start the d
 ## 2026-12-01 — recording load controls
 
 The recorder previously copied both canvases for every display frame even though the canvas stream requests 15 fps. It now caps compositing at that cadence, and the user can choose 640, 960 or 1280 pixels on the longest edge, preserving aspect ratio. With the test selecting 640, two simultaneous four-run sequences passed all eight browser recordings with at least two decoded frames. The earlier stressed runs used different sizes; no causal or physical-device claim is made. The private HTTPS server served the updated assets using its local CA.
+
+## 2026-12-02 — sound review and recording load
+
+Added local selection and display of a filed sound’s stored trigger waveform, with a separate label and empty/unavailable states. The browser test uses seeded synthetic data to switch between two waveforms and delete both without playback. Extended the recording browser test to select a size through RECORDING_TEST_SIZE, allowing mixed-size concurrent experiments. In one such experiment the 960-pixel run timed out at startup on its first attempt; three 1280-setting runs passed concurrently at a 1000-pixel viewport, so their actual output was 1000 pixels wide. The two sizes had different sample counts and are not a controlled comparison.
+
+Three subsequent 960-pixel recordings passed while the full browser suite was running. The earlier startup timeout remains unresolved.

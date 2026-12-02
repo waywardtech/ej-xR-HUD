@@ -67,3 +67,7 @@ Added selectable recording limits and a distinct startup state. The clock begins
 ## 2026-12-01 — recording load controls
 
 The recorder offers 640, 960 and 1280 pixel maximum sizes and avoids compositing more than 15 times per second. The 640 setting passed eight synthetic concurrent checks; encoder startup, frame delivery and actual-device performance still need broader validation.
+
+## 2026-12-02 — filed sound review
+
+Filed sounds now expose their stored trigger waveform in the panel without playback. The waveform is not the full clip, and labels are fiction. Physical microphone and device acceptance remain unverified.
