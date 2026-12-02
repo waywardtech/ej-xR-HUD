@@ -51,3 +51,7 @@ User requested a fictional cinematic sound-analysis sequence: waveform, varied-s
 ## 2026-12-01 — face localization and recording investigation
 
 Added opt-in local BlazeFace face localization, face-only boxes/count, no identity or embeddings, bounded worker lifecycle and stale-result handling. The actual model detected a face in the public NASA still and generated-camera integration passed. Focused tests covered opt-in, STOP, late results, expiry, unsupported browsers and mocked concurrent face/object workers. Full regression: 15 unit passed, 47/48 browser passed, three server passed. The existing recording composite check intermittently reported a black frame or empty video. One independently saved synthetic recording showed the expected frame under ffmpeg; a speculative recorder startup adjustment failed to eliminate a black first frame and was reverted. Recording remains an unresolved issue. The private server was restarted after the desktop restart and verified against the new local assets. No physical camera, iPhone or participants were tested.
+
+## 2026-12-01 — local recording review
+
+Added an in-page video preview which shares the temporary download URL and releases it on discard. Reworked browser verification to wait for composited frames and inspect playback. Full tests passed, but a concurrent stress run still yielded an empty recording in one of five repeats, so the underlying intermittent issue is not claimed fixed. Restarted the private HTTPS testbed and verified assets against its local CA.

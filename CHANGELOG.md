@@ -47,3 +47,7 @@ Added opt-in short local sound capture, waveform, altered-speed forward/reverse 
 ## Unreleased — local face localization, 2026-12-01
 
 Added opt-in local face locations with bounded worker and STOP handling; no identity recognition. Face detection is fixture-tested, not hardware-validated. An intermittent existing video-recording regression remains open.
+
+## Unreleased — recording review
+
+Added local in-page playback for recorded video and improved the timing and decoding checks in the browser test. An empty recording was still observed under concurrent test load; recording reliability remains under investigation.

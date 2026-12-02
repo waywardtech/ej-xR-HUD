@@ -47,3 +47,7 @@ An opt-in threshold-triggered local sound archive and altered-speed/reverse repl
 ## 2026-12-01 — face localization experiment
 
 An opt-in local short-range face detector now estimates locations without identity matching. The NASA astronaut still and a generated camera stream passed tests; actual people, rear-camera conditions, multiple simultaneous real models, iPhone, optics, heat and latency remain untested. Video recording has an intermittent headless Chromium regression under investigation.
+
+## 2026-12-01 — Mission Log review
+
+Finished clips can now be reviewed in a local player before download or discard. Intermittent empty recordings remain unresolved under headless test load; target-device behavior is unverified.
