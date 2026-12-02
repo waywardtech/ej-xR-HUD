@@ -63,3 +63,7 @@ Added a local PNG capture and review workflow. Physical camera, iPhone performan
 ## 2026-12-01 — recording startup clarity
 
 Added selectable recording limits and a distinct startup state. The clock begins after the browser reports startup, and stopping before then cancels rather than presenting a very short clip. Startup timeouts under load and physical-device behavior remain open.
+
+## 2026-12-01 — recording load controls
+
+The recorder offers 640, 960 and 1280 pixel maximum sizes and avoids compositing more than 15 times per second. The 640 setting passed eight synthetic concurrent checks; encoder startup, frame delivery and actual-device performance still need broader validation.

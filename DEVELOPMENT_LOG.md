@@ -67,3 +67,7 @@ Added opt-in PNG snapshots of the displayed scene and HUD, local review/download
 ## 2026-12-01 — recording startup and duration controls
 
 Changed the recorder to report STARTING until MediaRecorder onstart, start the displayed clock and chosen 10/20/30-second duration at that event, and discard immediately when stopped before startup. A ten-second watchdog reports a startup failure and releases resources. This supersedes the earlier frozen-image delayed-stop workaround. Added delayed-start/cancellation and clock tests, plus a browser check requiring at least two decoded frames; the one-frame fixture is confirmed not to meet that check. Two concurrent stress processes each produced two multi-frame clips, then both timed out waiting for startup. Empty or short capture and encoder behavior under load remain unresolved; no physical device was tested.
+
+## 2026-12-01 — recording load controls
+
+The recorder previously copied both canvases for every display frame even though the canvas stream requests 15 fps. It now caps compositing at that cadence, and the user can choose 640, 960 or 1280 pixels on the longest edge, preserving aspect ratio. With the test selecting 640, two simultaneous four-run sequences passed all eight browser recordings with at least two decoded frames. The earlier stressed runs used different sizes; no causal or physical-device claim is made. The private HTTPS server served the updated assets using its local CA.

@@ -63,3 +63,7 @@ Added local HUD snapshot preview, download and discard with pending capture canc
 ## Unreleased — recording startup and limits
 
 Recording now shows startup separately, begins its clock after encoder startup, cancels an early stop, and offers 10-, 20- and 30-second limits. Tests check for multiple decoded frames; startup can still time out under concurrent load.
+
+## Unreleased — lower-load recording
+
+Added selectable 640, 960 and 1280 pixel recording size limits and limited recorder compositing to at most 15 frames per second. Eight concurrent synthetic recording checks passed at 640 pixels; reliability on target devices remains unverified.
