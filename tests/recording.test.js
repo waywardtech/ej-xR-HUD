@@ -4,7 +4,7 @@ import {HudRecorder} from '../recording.js';
 let originals,tracks,draws;
 class FakeRecorder {
   static isTypeSupported(){return true}
-  constructor(stream,options){this.stream=stream;this.mimeType=options.mimeType;this.state='inactive'}
+  constructor(stream,options){this.stream=stream;this.mimeType=options?.mimeType||'video/webm';this.state='inactive'}
   start(){this.state='recording';this.onstart?.()}
   stop(){this.state='inactive';this.onstop()}
   chunk(size){this.ondataavailable({data:new Blob([new Uint8Array(size)])})}
@@ -33,3 +33,7 @@ test('a recorder stop exception discards the clip and releases its track',()=>{t
 
 test('recorder tries the next supported format if construction fails',()=>{tracks=[];draws=[];const original=globalThis.MediaRecorder,attempts=[];globalThis.MediaRecorder=class extends FakeRecorder{static isTypeSupported(){return true}constructor(stream,options){attempts.push(options?.mimeType);if(options?.mimeType==='video/webm;codecs=vp8')throw Error('encoder unavailable');super(stream,options)}};try{const r=new HudRecorder();r.start(100,50);assert.deepEqual(attempts,['video/webm;codecs=vp8','video/mp4']);assert.equal(r.recorder.mimeType,'video/mp4');r.stop();assert.equal(tracks[0].stopped,true)}finally{globalThis.MediaRecorder=original}});
 test('recorder releases its stream if every format fails to construct',()=>{tracks=[];draws=[];const original=globalThis.MediaRecorder;globalThis.MediaRecorder=class{static isTypeSupported(){return true}constructor(){throw Error('all formats unavailable')}};try{const r=new HudRecorder();assert.throws(()=>r.start(100,50),/all formats unavailable/);assert.equal(tracks[0].stopped,true);assert.equal(r.busy,false)}finally{globalThis.MediaRecorder=original}});
+
+test('recorder tries another format after a synchronous start failure',()=>{tracks=[];draws=[];const original=globalThis.MediaRecorder,attempts=[];let failed;globalThis.MediaRecorder=class extends FakeRecorder{static isTypeSupported(){return true}constructor(stream,options){super(stream,options);attempts.push(options?.mimeType)}start(){if(this.mimeType==='video/webm;codecs=vp8'){failed=this;throw Error('start rejected')}super.start()}};try{const r=new HudRecorder();r.start(100,50);assert.deepEqual(attempts,['video/webm;codecs=vp8','video/mp4']);assert.equal(r.started,true);failed.onstart();failed.ondataavailable({data:new Blob(['stale'])});failed.onstop();assert.equal(r.recorder.mimeType,'video/mp4');assert.equal(tracks[0].stopped,false);r.recorder.chunk(10);r.stop();assert.equal(tracks[0].stopped,true)}finally{globalThis.MediaRecorder=original}});
+
+test('all synchronous start failures release the video track',()=>{tracks=[];draws=[];const original=globalThis.MediaRecorder;globalThis.MediaRecorder=class extends FakeRecorder{static isTypeSupported(){return true}start(){throw Error('no encoder starts')}};try{const r=new HudRecorder();assert.throws(()=>r.start(100,50),/no encoder starts/);assert.equal(r.busy,false);assert.equal(tracks[0].stopped,true)}finally{globalThis.MediaRecorder=original}});

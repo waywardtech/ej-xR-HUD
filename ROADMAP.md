@@ -83,3 +83,7 @@ Added a two-eye portrait warning and opt-in lower-resolution rendering. Startup 
 ## 2026-12-02 — Cardboard setup
 
 Added a one-click lower-load Cardboard setup and guarded it during active recordings. The setup does not validate the optics or start a source. A constructor-format fallback addresses a distinct failure mode; encoder startup timeouts and real-device acceptance remain open.
+
+## 2026-12-02 — startup feedback
+
+The recording startup wait is visible in the panel and both eyes. Synchronous start failures can try another supported format; asynchronous startup stalls and actual-device performance remain open.

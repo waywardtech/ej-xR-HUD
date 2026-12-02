@@ -83,3 +83,7 @@ Added a portrait-to-landscape cue in both eyes and an optional lower-resolution 
 ## Unreleased — Cardboard setup and format fallback
 
 Added an explicit Cardboard setup button that selects two-eye mode and lower-load settings without starting a source or changing optical calibration. Recorder construction now tries other supported formats when a browser rejects the first. Asynchronous startup timeouts remain open.
+
+## Unreleased — recording startup feedback
+
+Added an elapsed startup timer to the recording controls and both Cardboard eyes. A synchronous encoder start failure now tries the next supported format, with bounded cleanup and stale-event guards. Asynchronous startup timeouts under load remain unresolved.

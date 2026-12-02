@@ -116,3 +116,9 @@ Final ordinary regression: 23 unit tests, 59 browser tests and three server test
 Tests check the setup button selects dual mode, lower render load and 640-pixel recording while preserving calibration and not starting media, and refuses changes during an active recording. Unit and browser tests force the first supported MediaRecorder constructor to fail, verify fallback, and test stream release when all constructors fail. Synthetic concurrent Cardboard-mode checks passed three VP8 and three VP9 recordings; codec startup times varied and the runs included an additional browser briefly. A later default-codec concurrent run passed 6/6. The sample does not resolve earlier startup timeouts or establish physical headset performance. HTTPS assets were verified separately with the local CA; browser tests used the local HTTP harness.
 
 Final ordinary regression: 25 unit tests, 62 browser tests and three server tests passed. Tests used synthetic media and did not validate a physical device.
+
+## 2026-12-02 — startup timer and synchronous fallback
+
+Unit tests exercise fallback after synchronous start failure, late callbacks from the failed attempt, and track release if every start fails. Browser tests verify the fallback and the startup timer drawn in both eyes. A concurrent synthetic Cardboard-mode run passed six 640-pixel recordings with multiple decoded frames; another browser ran briefly during the run. Previous asynchronous timeouts remain unexplained. Real Cardboard optics, camera, iPhone behavior and performance remain untested.
+
+The first full browser run passed 63/64: the startup-cancellation check asserted the indicator before asynchronous stop cleanup completed. The check was changed to wait for the indicator to disappear; its focused rerun and the full 64-test browser rerun passed. The 27 unit and three server tests also passed. This does not resolve the previously observed asynchronous startup timeout.
