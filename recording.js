@@ -1,7 +1,7 @@
 // Composited, video-only capture. No media is saved until the user downloads it.
 export class HudRecorder {
-  constructor({onStatus,onReady,maxDuration=30000,maxBytes=50*1024*1024}={}) {
-    this.onStatus=onStatus||(()=>{});this.onReady=onReady||(()=>{});this.maxDuration=maxDuration;this.maxBytes=maxBytes;
+  constructor({onStatus,onReady,maxDuration=30000,maxBytes=50*1024*1024,startTimeout=5000}={}) {
+    this.onStatus=onStatus||(()=>{});this.onReady=onReady||(()=>{});this.maxDuration=maxDuration;this.maxBytes=maxBytes;this.startTimeout=startTimeout;
     this.canvas=document.createElement('canvas');this.context=this.canvas.getContext('2d',{alpha:false});this.recorder=null;this.stream=null;this.parts=[];this.total=0;this.failed=false;this.timer=null;this.startedAt=null;this.endedAt=null;this.startedEvent=false;this.stopRequested=false;this.stopTimer=null;
   }
   start(width,height) {
@@ -23,7 +23,7 @@ export class HudRecorder {
     } catch(e) {this.stream?.getTracks().forEach(t=>t.stop());this.stream=null;this.recorder=null;throw e}
   }
   frame(scene,hud){if(!this.recorder||this.recorder.state!=='recording'||this.stopRequested)return;this.context.drawImage(scene,0,0,this.canvas.width,this.canvas.height);this.context.drawImage(hud,0,0,this.canvas.width,this.canvas.height)}
-  stop(){if(this.recorder&&this.recorder.state!=='inactive'&&!this.stopRequested){this.endedAt=performance.now();this.stopRequested=true;clearTimeout(this.timer);const active=this.recorder;if(this.startedEvent)active.stop();else this.stopTimer=setTimeout(()=>{if(active.state!=='inactive')active.stop()},5000)}}
+  stop(){if(this.recorder&&this.recorder.state!=='inactive'&&!this.stopRequested){this.endedAt=performance.now();this.stopRequested=true;clearTimeout(this.timer);const active=this.recorder;if(this.startedEvent)active.stop();else this.stopTimer=setTimeout(()=>{if(active.state!=='inactive'){this.failed=true;this.onStatus('RECORDING START TIMED OUT — DISCARDED');active.stop()}},this.startTimeout)}}
   get elapsedSeconds(){return this.startedAt===null?0:Math.max(0,Math.min(this.maxDuration/1000,((this.endedAt??performance.now())-this.startedAt)/1000))}
   get recording(){return this.recorder?.state==='recording'&&!this.stopRequested}
   get busy(){return this.recorder!==null}

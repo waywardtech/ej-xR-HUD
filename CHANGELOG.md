@@ -55,3 +55,7 @@ Added local in-page playback for recorded video and improved the timing and deco
 ## Unreleased — recording timer and startup race
 
 Added elapsed recording time in the Mission Log and HUD. A stop requested before the recorder start event now freezes capture while startup completes, with a bounded fallback. A black recording still occurred in a concurrent stress run; reliability remains under investigation.
+
+## Unreleased — local snapshots and recorder diagnostics
+
+Added local HUD snapshot preview, download and discard with pending capture cancellation. Improved startup-timeout reporting. A synthetic one-frame recording showed that one black-pixel test failure was caused by sampling after playback ended; empty or extremely short clips remain unresolved.

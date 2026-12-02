@@ -55,3 +55,7 @@ Finished clips can now be reviewed in a local player before download or discard.
 ## 2026-12-01 — recording time and startup handling
 
 Mission Log now shows elapsed recording time and handles a stop requested before encoder startup by freezing the current composite and using bounded finalization. Black recordings remain possible in headless stress tests; physical camera and iPhone recording remain unverified.
+
+## 2026-12-01 — Mission Snapshot
+
+Added a local PNG capture and review workflow. Physical camera, iPhone performance and actual user consent workflow remain unverified. A single-frame stress recording demonstrated a playback-test defect, while empty or very short recordings remain open.

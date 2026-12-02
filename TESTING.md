@@ -72,3 +72,9 @@ The recording browser check now waits for 15 composed frames and looks for scene
 ## 2026-12-01 — recording startup race and timer
 
 A reproduced empty recording emitted its start event after the stop request, then a zero-byte data event. Unit coverage now checks that stop before start freezes subsequent scene input, finalizes and releases the track; it also checks elapsed time freezes on stop. The timer is exercised in the recording browser test. The full suite passed 48 browser, 17 unit and three server tests. Under concurrent load an initial repeat passed and another returned a nonempty black video; six later instrumented repeats passed. Diagnostics include browser recorder events and sampled composite pixels on failure. This does not establish that recording is reliable or establish physical-device behavior.
+
+## 2026-12-01 — snapshot and short recording regression
+
+The snapshot browser checks decode a simulated PNG and verify download/discard, source STOP and delayed-callback cancellation. The synthetic single-frame WebM fixture was captured from a stress run and independently decoded with ffmpeg; it contains a red HUD frame. The browser playback check now samples loaded data before playback can finish and includes that regression fixture. Concurrent stress also reproduced empty recordings whose start event arrived after the five-second fallback. A unit check covers explicit startup-timeout status and discard. Frame delivery, empty recordings and target-device behavior remain open.
+
+Final regression for this change: 18 unit tests, 51 browser tests and three private-server tests passed. These results do not resolve the separate concurrent-load empty or very-short recording failures.

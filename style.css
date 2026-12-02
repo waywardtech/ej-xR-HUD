@@ -29,3 +29,5 @@
 #recordingPreview:not([hidden]) { display: block; width: min(100%, 480px); margin: .75rem 0; background: #100706; }
 
 .recording-time { display: inline-block; margin: .5rem; font-size: .8rem; }
+
+#snapshotPreview:not([hidden]) { display: block; width: min(100%, 480px); height: auto; margin: .75rem 0; background: #100706; }
