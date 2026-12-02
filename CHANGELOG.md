@@ -79,3 +79,7 @@ Added bounded cleanup if the recorder never delivers its stop event, guards agai
 ## Unreleased — Cardboard controls and startup load
 
 Added a portrait-to-landscape cue in both eyes and an optional lower-resolution two-eye rendering setting. Recording startup temporarily reduces render work and waits up to 20 seconds. A concurrent synthetic run still timed out, so encoder startup is not considered fixed; hardware and optics remain unvalidated.
+
+## Unreleased — Cardboard setup and format fallback
+
+Added an explicit Cardboard setup button that selects two-eye mode and lower-load settings without starting a source or changing optical calibration. Recorder construction now tries other supported formats when a browser rejects the first. Asynchronous startup timeouts remain open.

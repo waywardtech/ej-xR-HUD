@@ -79,3 +79,7 @@ Recording finalization now has a bounded timeout and stale-event guards, and the
 ## 2026-12-02 — Cardboard and recorder startup
 
 Added a two-eye portrait warning and opt-in lower-resolution rendering. Startup reduces render cadence while the encoder initializes and has a cancellable 20-second timeout. A heavily loaded synthetic run still timed out; Cardboard fit, alignment, comfort, iPhone and physical performance remain open.
+
+## 2026-12-02 — Cardboard setup
+
+Added a one-click lower-load Cardboard setup and guarded it during active recordings. The setup does not validate the optics or start a source. A constructor-format fallback addresses a distinct failure mode; encoder startup timeouts and real-device acceptance remain open.

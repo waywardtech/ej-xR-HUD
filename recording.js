@@ -15,8 +15,9 @@ export class HudRecorder {
       this.stream=this.canvas.captureStream(15);const track=this.stream.getVideoTracks()[0];
       if(!track)throw Error('Canvas video capture unavailable');
       const preferred=['video/webm;codecs=vp8','video/mp4','video/webm','video/webm;codecs=vp9'];
-      const type=typeof MediaRecorder.isTypeSupported==='function'?preferred.find(x=>MediaRecorder.isTypeSupported(x)):undefined;
-      this.recorder=type?new MediaRecorder(this.stream,{mimeType:type}):new MediaRecorder(this.stream);
+      const candidates=typeof MediaRecorder.isTypeSupported==='function'?preferred.filter(x=>{try{return MediaRecorder.isTypeSupported(x)}catch{return false}}):[];let lastError;
+      for(const type of [...candidates,undefined]){try{this.recorder=type?new MediaRecorder(this.stream,{mimeType:type}):new MediaRecorder(this.stream);break}catch(e){lastError=e}}
+      if(!this.recorder)throw lastError||Error('No recording format available');
       const active=this.recorder;this.parts=[];this.total=0;this.failed=false;this.startedEvent=false;this.stopRequested=false;this.startedAt=null;this.endedAt=null;this.lastFrameAt=-Infinity;
       active.onstart=()=>{if(this.recorder!==active||this.stopRequested||active.state==='inactive')return;clearTimeout(this.startTimer);this.startedEvent=true;this.startedAt=performance.now();this.onStatus('RECORDING · VIDEO ONLY');this.timer=setTimeout(()=>{this.onStatus('RECORDING TIME LIMIT — FINISHING');this.stop()},this.maxDuration)};
       active.ondataavailable=e=>{if(this.recorder!==active)return;if(e.data?.size){this.total+=e.data.size;if(this.total>this.maxBytes){this.failed=true;this.onStatus('RECORDING TOO LARGE — DISCARDED');this.stop()}else if(!this.failed)this.parts.push(e.data)}};
