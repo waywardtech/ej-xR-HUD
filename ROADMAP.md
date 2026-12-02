@@ -39,3 +39,7 @@ Opt-in local EfficientDet-Lite0 object detection has been integrated. Person and
 ## 2026-12-01 — session tracking and inset
 
 Basic geometry-based same-class session association, center dwell and a live inset have been added. They are not eye tracking or identity recognition, and can lose or switch subjects. Real-camera reliability, moving scenes, face localization, iPhone and hardware acceptance remain open.
+
+## 2026-12-01 — fictional sound analysis
+
+An opt-in threshold-triggered local sound archive and altered-speed/reverse replay are implemented. Labels are random fiction and no source, speech, meow, species, identity or threat classifier exists. Physical microphone, speaker feedback, codec and iPhone acceptance remain open.

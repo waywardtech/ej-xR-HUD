@@ -47,3 +47,7 @@ The fixture screenshot evidence/2026-12-01-object-detection-fixture.png shows th
 ## 2026-12-01 — dwell and inset evidence
 
 The screenshot evidence/2026-12-01-dwell-inset-fixture.png uses the public NASA astronaut fixture in a generated camera stream and mocked detections. The LIVE CAMERA label describes that stream; the screenshot is not a physical-camera or real-model tracking observation. No user or participant image was captured.
+
+## 2026-12-01 — fictional sound evidence
+
+The screenshot evidence/2026-12-01-fictional-sound.png uses a generated visual scene and browser-generated tone. Its random label is fictional. No real person or microphone was recorded; no participant reaction was collected.

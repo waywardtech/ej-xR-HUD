@@ -43,3 +43,7 @@ Added opt-in MediaPipe 1.2.3 CPU worker and EfficientDet-Lite0 float16 model, si
 ## 2026-12-01 — session tracking and inset
 
 Added temporary same-class box association, center dwell and current-camera inset with expiry and STOP clearing. Corrected a stale-detection defect: starting another inference no longer refreshes the timestamp of the prior result. Full regression passed 15 unit, 37 browser and three server tests. Captured a generated-camera screenshot using mocked detections; it is not a real-model tracking or physical-device result. Private HTTPS served the updated modules. No iPhone, moving-subject or participant validation was performed.
+
+## 2026-12-01 — fictional sound analysis
+
+User requested a fictional cinematic sound-analysis sequence: waveform, varied-speed replay and arbitrary filing. Added opt-in threshold-triggered local audio clips, waveform, forward/reverse playback, random fictional labels, local persistent file management and feedback suppression. No source attribution or actual voice/species/threat classification. Full regression passed 15 unit, 42 Chromium browser and three server tests using generated audio; a subsequent focused test verified disarming stops scheduled playback. One exact float assertion failed (0.7 represented as Float32); using a tolerance passed. Synthetic screenshot inspected. Private HTTPS restarted with the new module and TLS-verified. Physical microphone, speaker feedback, iPhone, real voices and participants were not tested.

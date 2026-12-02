@@ -27,3 +27,5 @@ The image chart reports relative sampled frame and center RGB/brightness and dis
 The Life Forms experiment adds opt-in local object detection with estimated labels and conditional boxes. It has not established real-camera accuracy, subject tracking, live subject insets or face localization.
 
 Experimental session association and center dwell now drive a live clean-video crop. Generated-camera and mocked-detection tests do not establish real-scene tracking or optical alignment.
+
+Fictional sound analysis captures and files short audio clips only after the user arms it. It displays a waveform, replays altered and reversed audio, and assigns a random explicitly fictional label. It is not voice/species/intent classification or sound localization; short events may be missed.

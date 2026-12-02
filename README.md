@@ -48,7 +48,7 @@ Start a camera or simulation source, then choose Start recording. A fixed record
 
 Enable Light & color charts to view average RGB and relative brightness for the whole frame and a centered patch approximately one quarter of its width and height. The display includes 30 recent brightness samples and eight-bin brightness distributions: pink bars represent the frame and white bars represent the center. Readings come from the clean, downsampled image, not a calibrated light or color instrument; exposure and white balance affect them.
 
-The optional microphone meter is enabled separately after a source starts and requests microphone permission. It shows a short history of overall, uncalibrated RMS signal level; a single microphone cannot locate sound at the center of the view. No audio is recorded or transmitted by the app. STOP, backgrounding, track loss or Stop microphone releases the microphone. Video-only recordings may visually include displayed meter values.
+The optional microphone meter is enabled separately after a source starts and requests microphone permission. It shows a short history of overall, uncalibrated RMS signal level; a single microphone cannot locate sound at the center of the view. The meter by itself does not record or transmit audio. The separately armed fictional sound analysis can record and store short clips locally. STOP, backgrounding, track loss or Stop microphone releases the microphone. Video-only recordings may visually include displayed meter values.
 
 ## Experimental local object detection
 
@@ -59,3 +59,9 @@ The model supports common COCO classes, including person and cat, but tests so f
 ## Experimental center selection
 
 When object detection is active, keep the center reticle inside a detected box for about two seconds to select it and show a magnified, natural-color crop of the current clean video. This is center-of-view dwell, not eye tracking. Selection requires repeated recent detections; it clears if the subject leaves the center, changes, becomes stale or the source stops. Tracks associate nearby boxes of the same class for the current session only and may switch, merge or be lost. They do not identify a person. A moving object can change position between inference and display. The inset may show people or private details, including in an explicitly initiated recording.
+
+## Fictional sound analysis
+
+Start a visual source, enable the microphone meter and then explicitly **Arm sound analysis**. A sound above the adjustable threshold starts a roughly 1.8-second clip; the capture begins after the trigger, so brief sounds and their beginnings may be missed. The HUD and setup panel show a waveform; during replay it represents the brief waveform at the trigger, not a transcription or full audio analysis. A randomly chosen label is explicitly fictional: it does not detect speech, species, identity, intent, threat or which subject made the sound.
+
+The clip is filed in this browser’s IndexedDB, then replayed through the speakers at 0.7× forward, 1× reversed and 1.4× forward. Lower system volume before arming. Browser autoplay, codecs and device support vary. Triggers are suppressed during playback and briefly afterward to reduce feedback; this is not a guarantee against acoustic feedback. Up to 10 clips of at most 2 MiB each persist locally until individually deleted, Delete all is confirmed, or site data is cleared. Disarming during capture discards the unfinished clip. Ask people for permission before recording them; sounds may contain private speech. The app does not upload audio.

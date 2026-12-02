@@ -39,3 +39,7 @@ Added opt-in local person/cat/general object detection, conditional boxes, worke
 ## Unreleased — session tracking, 2026-12-01
 
 Added experimental center dwell and a live inset driven by temporary same-class geometric association; fixed stale result timing. Not identity recognition or hardware-validated tracking.
+
+## Unreleased — fictional sound analysis, 2026-12-01
+
+Added opt-in short local sound capture, waveform, altered-speed forward/reverse playback, randomly assigned fictional labels and local file deletion. No actual sound classification or localization.
