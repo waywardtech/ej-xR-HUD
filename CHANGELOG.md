@@ -71,3 +71,7 @@ Added selectable 640, 960 and 1280 pixel recording size limits and limited recor
 ## Unreleased — filed sound waveform
 
 Selecting a filed fictional sound shows its stored trigger waveform without playing the clip. The graphic is a short trigger snapshot, and the label remains randomly assigned.
+
+## Unreleased — recording recovery
+
+Added bounded cleanup if the recorder never delivers its stop event, guards against late callbacks affecting a subsequent recording, and an explicit retry at 640 pixels after startup or finish timeout. Encoder startup under load remains unresolved.

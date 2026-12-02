@@ -71,3 +71,7 @@ The recorder offers 640, 960 and 1280 pixel maximum sizes and avoids compositing
 ## 2026-12-02 — filed sound review
 
 Filed sounds now expose their stored trigger waveform in the panel without playback. The waveform is not the full clip, and labels are fiction. Physical microphone and device acceptance remain unverified.
+
+## 2026-12-02 — recording recovery
+
+Recording finalization now has a bounded timeout and stale-event guards, and the panel offers a user-initiated 640-pixel retry after a timeout. These recovery controls do not establish reliable encoder startup or physical-device support.

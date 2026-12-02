@@ -98,3 +98,9 @@ The filed-sound browser test uses two locally seeded fictional waveform snapshot
 Three subsequent 960-pixel recordings passed while the full browser suite was running. The earlier startup timeout remains unresolved.
 
 Final ordinary regression: 21 unit tests, 53 browser tests and three server tests passed. Browser checks used synthetic sources; HTTPS assets were separately verified with the local CA.
+
+## 2026-12-02 — recording timeout recovery
+
+A unit test simulates a missing stop event and verifies track release, discarded output and immunity to late callbacks after a new recording starts. A second checks stop exceptions. Browser tests simulate startup and stop timeouts, confirm no automatic retry or retry while the source is stopped, and verify the user can explicitly retry at 640 pixels. Concurrent synthetic testing passed 3/3 at 640 pixels and 1/2 at 960 pixels before the 960 sequence stopped on a startup timeout. These small runs do not establish the cause or validate hardware.
+
+Final ordinary regression: 23 unit tests, 55 browser tests and three server tests passed. Automated browser tests used synthetic sources; updated HTTPS assets were separately verified against the local CA.
