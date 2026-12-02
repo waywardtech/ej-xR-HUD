@@ -8,3 +8,5 @@
 - [EfficientDet-Lite0 float16](https://huggingface.co/litert-community/MediaPipe-ObjectDetector-EfficientDet-Lite0), Apache-2.0 per model card. Downloaded from Google model storage; SHA-256 `4b59100025bea1235a84c1038879a6cccc9f6c49f5e41144e91e74d99e780993`.
 - Test fixture astronaut.png: NASA photograph of Eileen Collins, distributed by [scikit-image](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.astronaut), no known copyright restrictions/public domain.
 - Test fixture chelsea.png: photograph by Stefan van der Walt, [scikit-image](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.chelsea), CC0.
+
+- [MediaPipe BlazeFace short-range float16 model](https://huggingface.co/litert-community/MediaPipe-FaceDetector-BlazeFace-Short-Range), Apache-2.0 per its model card. Downloaded from Google model storage; SHA-256 `b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f`.

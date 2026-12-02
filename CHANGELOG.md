@@ -43,3 +43,7 @@ Added experimental center dwell and a live inset driven by temporary same-class 
 ## Unreleased — fictional sound analysis, 2026-12-01
 
 Added opt-in short local sound capture, waveform, altered-speed forward/reverse playback, randomly assigned fictional labels and local file deletion. No actual sound classification or localization.
+
+## Unreleased — local face localization, 2026-12-01
+
+Added opt-in local face locations with bounded worker and STOP handling; no identity recognition. Face detection is fixture-tested, not hardware-validated. An intermittent existing video-recording regression remains open.

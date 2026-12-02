@@ -51,3 +51,7 @@ The screenshot evidence/2026-12-01-dwell-inset-fixture.png uses the public NASA 
 ## 2026-12-01 — fictional sound evidence
 
 The screenshot evidence/2026-12-01-fictional-sound.png uses a generated visual scene and browser-generated tone. Its random label is fictional. No real person or microphone was recorded; no participant reaction was collected.
+
+## 2026-12-01 — face-localization evidence
+
+The screenshot evidence/2026-12-01-face-localization-fixture.png uses the public NASA astronaut photograph in a generated camera stream and the local face model; the LIVE CAMERA wording refers to the generated stream. The separate recording-regression frame is from a synthetic scene. No user, child or physical-device footage was captured.

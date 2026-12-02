@@ -23,3 +23,5 @@
 .sound-lab{border:1px solid #71352c;margin:12px 0;padding:10px}.sound-lab legend,.sound-lab p,.sound-lab label,.sound-lab span{font-size:11px}.sound-lab button,.sound-lab select{margin:3px}.sound-lab input[type=range]{accent-color:#fa8169}#soundIndicator{position:fixed;z-index:3;right:8px;bottom:8px;background:#73301b;color:white;border:1px solid #ffd4c5;padding:8px;font-weight:bold;font-size:11px}
 
 #soundWaveform{position:static;display:block;width:min(100%,320px);height:60px;background:#140706;border:1px solid #9b4a3c}
+
+#faceStatus{font-size:10px;letter-spacing:.06em;color:#dca18d;padding-top:8px}

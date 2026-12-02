@@ -43,3 +43,7 @@ Basic geometry-based same-class session association, center dwell and a live ins
 ## 2026-12-01 — fictional sound analysis
 
 An opt-in threshold-triggered local sound archive and altered-speed/reverse replay are implemented. Labels are random fiction and no source, speech, meow, species, identity or threat classifier exists. Physical microphone, speaker feedback, codec and iPhone acceptance remain open.
+
+## 2026-12-01 — face localization experiment
+
+An opt-in local short-range face detector now estimates locations without identity matching. The NASA astronaut still and a generated camera stream passed tests; actual people, rear-camera conditions, multiple simultaneous real models, iPhone, optics, heat and latency remain untested. Video recording has an intermittent headless Chromium regression under investigation.

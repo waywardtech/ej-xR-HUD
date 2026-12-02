@@ -29,3 +29,5 @@ The Life Forms experiment adds opt-in local object detection with estimated labe
 Experimental session association and center dwell now drive a live clean-video crop. Generated-camera and mocked-detection tests do not establish real-scene tracking or optical alignment.
 
 Fictional sound analysis captures and files short audio clips only after the user arms it. It displays a waveform, replays altered and reversed audio, and assigns a random explicitly fictional label. It is not voice/species/intent classification or sound localization; short events may be missed.
+
+An opt-in local face-localization experiment reports estimated face locations without identity. It is not validated on a physical camera or iPhone. Existing video recording has an intermittent automated regression and needs investigation.
