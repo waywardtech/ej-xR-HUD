@@ -107,3 +107,9 @@ Added a 6–24 percent adjustable eye-guide radius in two-eye mode, with a share
 ## 2026-12-02 — alternate-format retry
 
 Two concurrent default-format 960-pixel Cardboard-mode attempts timed out despite prompt composite drawing; four later VP9 attempts passed. The runs were not controlled and do not establish a cause or a universally better format. The existing user-initiated timeout retry now requests 640 pixels and prefers VP9 only when reported supported; unsupported or synchronously rejected formats fall back through the usual list. No automatic restart was added. Unit tests cover supported and unsupported VP9; a mocked browser test verifies the retry chooses it and still requires a running source.
+
+## 2026-12-02 — guide persistence and canvas probe
+
+Added explicit save, restore and reset for eye-guide size alongside the existing optical settings; older profiles omit the field and use its default. Invalid guide sizes reject the profile with the existing all-or-nothing policy. Added scripts/recording_probe.mjs, which launches fresh headless Chromium instances, records a synthetic 960×576 canvas without camera or microphone, checks at least two decoded frames, and verifies track release. In a small concurrent comparison, three simple-canvas startups took about 3.1, 1.9 and 1.8 seconds, and three full two-eye HUD startups took about 3.5, 2.3 and 2.3 seconds; all produced multi-frame clips. The workloads and scheduling differ and this does not identify the cause of previous timeouts or validate a device.
+
+A later standalone probe run took approximately 10.3 seconds to report recorder startup and still produced a multi-frame clip. The probe does not run the HUD renderer, so startup delay is not exclusive to that rendering path in this environment; the cause remains unverified.

@@ -18,6 +18,8 @@ WebGL is required; unsupported devices show STOP. A clean video element remains 
 
 Node 20+ runs `npm test`. Python serves the static files. No npm install or build step is necessary. The original Drive development archive is retained at `baseline.zip`, with extracted source under `baseline/`. See DEVELOPMENT_LOG.md for provenance and test history. The source repository initially contained only `.gitattributes`.
 
+The optional `npm run probe:recording` runs a synthetic, camera-free Chromium recorder check and reports startup time, output size and decoded-frame count. Set `PROBE_RUNS` from 1 to 20 for repeated fresh-browser attempts. It records no real media and saves no clip. Results do not validate a phone or headset.
+
 ## Browser and private iPhone testing
 
 Install Node dependencies with `npm ci`, then run `npm run test:all`. The browser suite uses the installed Google Chrome at `C:/Program Files/Google/Chrome/Application/chrome.exe`; set `CHROME_PATH` to another Chromium executable when necessary. Python server tests: `python -m unittest discover -s tests -p test_server.py -v` (the TLS test uses Git for Windows OpenSSL and skips if absent). See [IPHONE_TESTING.md](IPHONE_TESTING.md) for the private HTTPS workflow and certificate trust implications. The optional boot button runs in setup; speech is off by default and only uses a voice reported as local by the browser. Browser-provided voice availability varies.
@@ -28,7 +30,7 @@ The simulated camera includes an explicitly simulated moving target. Holding it 
 
 ## Local simulated memory and optical profile
 
-Use the simulated target memory controls to save, change or delete a label for the scripted target. After selection the label appears on the simulated inset; it is never assigned to a real person or live-camera object. Use Save optical settings to keep the four optical sliders on this browser and origin; Reset removes that profile and restores defaults. Saved settings are not validated for any headset. Test alignment and comfort afresh. Browser data clearing can remove saved values.
+Use the simulated target memory controls to save, change or delete a label for the scripted target. After selection the label appears on the simulated inset; it is never assigned to a real person or live-camera object. Use Save optical settings to keep the four optical sliders and eye-guide size on this browser and origin; Reset removes that profile and restores defaults. Older saved profiles restore with the default guide size. Saved settings are not validated for any headset. Test alignment and comfort afresh. Browser data clearing can remove saved values.
 
 ## Relative light and fictional faults
 

@@ -101,3 +101,7 @@ Added an eye-guide size control for both Cardboard views. Recording stress diagn
 ## Unreleased — alternate recording retry
 
 Manual timeout retry now tries VP9 first when supported, then the usual choices. This does not guarantee startup or initiate a recording without the user’s action.
+
+## Unreleased — saved guide size and recorder probe
+
+The explicit optical-settings save now includes eye-guide size, with backward compatibility for earlier profiles. Added a standalone synthetic recorder probe for startup, output size, decoded frames and cleanup; asynchronous startup timeouts remain unresolved.

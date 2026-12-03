@@ -101,3 +101,7 @@ The two-eye guide has an adjustable size. The guide remains a visual aid, not an
 ## 2026-12-02 — alternate recording retry
 
 The explicit 640-pixel retry prefers VP9 when the browser reports support, with the normal format order as fallback. Limited synthetic comparisons are not evidence of target-device reliability.
+
+## 2026-12-02 — saved guide size and recorder probe
+
+Eye-guide size can be saved with the optical sliders and restored on this browser. Added a synthetic recorder probe to aid investigation; it does not establish headset alignment, device performance or a startup fix.

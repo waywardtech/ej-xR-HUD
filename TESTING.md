@@ -140,3 +140,9 @@ Synthetic browser coverage verifies the eye-guide slider changes both rendered r
 After two 960-pixel default-format startup timeouts with ongoing canvas draws, four concurrent synthetic VP9 recordings passed. The small sequential comparison does not establish causation or target-device support. Tests verify explicit retry prefers VP9 only when supported, returns to the normal format order otherwise, and does not start without user action and a running source.
 
 Final ordinary regression: 29 unit tests, 66 browser tests and three server tests passed. Synthetic results do not validate the app on an iPhone or physical Cardboard viewer.
+
+## 2026-12-02 — guide persistence and recording probe
+
+Browser checks cover saving, restoring and resetting guide size, accepting an older optical profile without it and rejecting an invalid stored size. The synthetic recorder probe uses fresh Chromium per run, no camera/microphone or saved media, checks at least two decoded frames, and reports startup and track cleanup. Three probe and three 960-pixel two-eye HUD recordings completed concurrently; startup was roughly 1.8–3.1 seconds for the probe and 2.3–3.5 seconds for the HUD. Different rendering workloads and timing make this a small diagnostic, not a controlled benchmark or a fix for previous timeouts.
+
+Final ordinary regression: 29 unit, 68 browser and three server tests passed. A later standalone `npm run probe:recording` run took approximately 10.3 seconds to receive its start event, then produced two decoded frames and released its track. It did not render the HUD, but the observation alone does not identify the cause of the delay or establish target-device behavior.
