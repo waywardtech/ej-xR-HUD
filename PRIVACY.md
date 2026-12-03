@@ -14,7 +14,7 @@ Image charts process a low-resolution clean frame in memory and retain only a sh
 
 Opt-in object detection transfers reduced camera frames to a local Web Worker for inference with a locally hosted model. It does not intentionally upload or retain those frames. Detection outputs are temporary and cleared when stopped; the video recorder can capture visible labels if explicitly enabled. Object classification is not identity verification.
 
-Center selection uses ephemeral geometric tracks rather than identity. A selected object’s inset displays a natural-color crop of the current camera frame; it is not saved by the selection feature, but it can appear in a video the user explicitly records and downloads.
+Center selection uses ephemeral geometric tracks rather than identity. A selected object’s inset displays a high-contrast visual crop of the current camera frame; it is not saved by the selection feature, but it can appear in a video the user explicitly records and downloads.
 
 Fictional sound analysis is opt-in and automatically records, locally stores and plays short microphone clips while armed. Clips may contain private speech. A visible indicator shows when analysis is armed and when audio is being captured. There is no uploading, speaker identification or actual species, intent or threat classification; labels are randomly chosen fiction. The microphone cannot identify where a sound originated. Up to ten clips remain in the browser profile until the user deletes them; they are not encrypted by this application. Disarming during an unfinished capture discards that clip. Browser data backups or device access are governed by the user’s device and browser settings.
 

@@ -44,11 +44,15 @@ To name an observed marker, type a label, confirm permission and select Save / U
 
 ## Mission Snapshot
 
-With a source running, choose Capture image to make a PNG of the displayed scene and HUD. Review it in the app, then download or discard it. The image is held in page memory and is not uploaded; stopping the source cancels an image still being prepared. A completed image stays available until discarded or the page closes. Camera subjects and displayed labels may appear: obtain permission and review before sharing. Physical cameras and iPhone have not been tested.
+With a source running, choose Capture image to make a PNG of the displayed scene and HUD. Review it in the app, then download or discard it. The image is held in page memory and is not uploaded; stopping the source cancels an image still being prepared. A completed image stays available until discarded or the page closes. Camera subjects and displayed labels may appear: obtain permission and review before sharing. The user reports opening an earlier build on iPhone; this snapshot feature and the current layout have not been independently tested on that device.
 
 ## Mission Log video experiment
 
 Start a camera or simulation source, then choose Start recording. A recording indicator and elapsed timer appear in the interface and in each recorded eye. Stop recording to prepare a video, review it in the built-in player, then explicitly download or discard it. Stopping the source or backgrounding the page also ends capture; a finished video stays only in page memory until downloaded, discarded or the page is closed. A pending video must be discarded before starting another. Choose a 10-, 20- or 30-second limit and a maximum recording size of 640, 960 (default) or 1280 pixels on the longer edge. Smaller sizes reduce recording work at the expense of detail. Capture is also limited to 50 MiB, uses only the composited display and has no audio track. Oversized or failed recordings are discarded. If a reported-supported recording format fails during recorder construction or its synchronous start call, the app tries the next supported format and finally the browser default. This does not resolve asynchronous encoder timeouts. Format and availability depend on browser capabilities; no iPhone validation has been performed. Video may include camera subjects, marker labels and displayed telemetry: obtain consent and review it before sharing. No video is uploaded by the app.
+
+## Pixel HUD
+
+The live HUD stacks the waveform, microphone level, frame and center light/color, brightness history and distribution on the left of each eye. Sensors remain opt-in; unavailable readings are labelled rather than invented. The waveform is visually amplified for effect and is not a calibrated measurement or a way to locate a sound. The HUD is drawn at reduced resolution and enlarged with hard pixel edges; the clean camera source remains separate. The object close-up uses a high-contrast visual treatment, which can change how colors and details appear. STOP remains a distinct safety display.
 
 ## Image and microphone charts
 
@@ -64,7 +68,7 @@ The model supports common COCO classes, including person and cat, but tests so f
 
 ## Experimental center selection
 
-When object detection is active, keep the center reticle inside a detected box for about two seconds to select it and show a magnified, natural-color crop of the current clean video. This is center-of-view dwell, not eye tracking. Selection requires repeated recent detections; it clears if the subject leaves the center, changes, becomes stale or the source stops. Tracks associate nearby boxes of the same class for the current session only and may switch, merge or be lost. They do not identify a person. A moving object can change position between inference and display. The inset may show people or private details, including in an explicitly initiated recording.
+When object detection is active, keep the center reticle inside a detected box for about two seconds to select it and show a magnified, high-contrast crop of the current clean video. The contrast effect alters appearance and is not a measurement. This is center-of-view dwell, not eye tracking. Selection requires repeated recent detections; it clears if the subject leaves the center, changes, becomes stale or the source stops. Tracks associate nearby boxes of the same class for the current session only and may switch, merge or be lost. They do not identify a person. A moving object can change position between inference and display. The inset may show people or private details, including in an explicitly initiated recording.
 
 ## Fictional sound analysis
 

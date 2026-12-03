@@ -105,3 +105,7 @@ The explicit 640-pixel retry prefers VP9 when the browser reports support, with 
 ## 2026-12-02 — saved guide size and recorder probe
 
 Eye-guide size can be saved with the optical sliders and restored on this browser. Added a synthetic recorder probe to aid investigation; it does not establish headset alignment, device performance or a startup fix.
+
+## 2026-12-02 — pixel HUD
+
+Stacked the simultaneous audio, light and color panels on the left of each view and added pixel-style graphics and a high-contrast inset. The user reported opening an earlier build on iPhone, but this layout, physical headset optics and performance remain unverified.

@@ -146,3 +146,9 @@ Final ordinary regression: 29 unit tests, 66 browser tests and three server test
 Browser checks cover saving, restoring and resetting guide size, accepting an older optical profile without it and rejecting an invalid stored size. The synthetic recorder probe uses fresh Chromium per run, no camera/microphone or saved media, checks at least two decoded frames, and reports startup and track cleanup. Three probe and three 960-pixel two-eye HUD recordings completed concurrently; startup was roughly 1.8–3.1 seconds for the probe and 2.3–3.5 seconds for the HUD. Different rendering workloads and timing make this a small diagnostic, not a controlled benchmark or a fix for previous timeouts.
 
 Final ordinary regression: 29 unit, 68 browser and three server tests passed. A later standalone `npm run probe:recording` run took approximately 10.3 seconds to receive its start event, then produced two decoded frames and released its track. It did not render the HUD, but the observation alone does not identify the cause of the delay or establish target-device behavior.
+
+## 2026-12-02 — pixel HUD redesign
+
+Synthetic browser checks cover simultaneous left-side audio/light sections in both eyes, explicit off states, nearest-neighbor HUD compositing and high-contrast object inset drawing. Desktop synthetic previews were inspected in handheld and dual views. The user reported testing an earlier build on iPhone; the new layout, contrast treatment, sound behavior, headset optics and latency have not been validated there.
+
+Final regression: 29 unit, 70 browser and three server tests passed. Two concurrent three-run sequences at 640 pixels in simulated two-eye mode passed all six recordings with multiple decoded frames. These limited runs do not establish that earlier startup timeouts are fixed. Synthetic previews of both the stacked HUD and selected simulated inset were inspected; no current-build iPhone or headset validation was performed.

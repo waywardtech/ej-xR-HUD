@@ -105,3 +105,7 @@ Manual timeout retry now tries VP9 first when supported, then the usual choices.
 ## Unreleased — saved guide size and recorder probe
 
 The explicit optical-settings save now includes eye-guide size, with backward compatibility for earlier profiles. Added a standalone synthetic recorder probe for startup, output size, decoded frames and cleanup; asynchronous startup timeouts remain unresolved.
+
+## Unreleased — pixel HUD and sound display
+
+Rearranged live measurements into a left-hand stack in each eye, added visually amplified block waveforms and pixel-style HUD rendering, and enhanced inset contrast. The clean source remains separate, measurements stay opt-in, and sound labels remain fictional.
