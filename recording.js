@@ -4,7 +4,7 @@ export class HudRecorder {
     this.onStatus=onStatus||(()=>{});this.onReady=onReady||(()=>{});this.maxDuration=maxDuration;this.maxBytes=maxBytes;this.startTimeout=startTimeout;this.finishTimeout=finishTimeout;
     this.canvas=document.createElement('canvas');this.context=this.canvas.getContext('2d',{alpha:false});this.recorder=null;this.stream=null;this.parts=[];this.total=0;this.failed=false;this.timer=null;this.startedAt=null;this.requestedAt=null;this.endedAt=null;this.startedEvent=false;this.stopRequested=false;this.startTimer=null;this.stopTimer=null;this.finishRecording=null;this.lastFrameAt=-Infinity;
   }
-  start(width,height,duration=this.maxDuration,maxDimension=1280) {
+  start(width,height,duration=this.maxDuration,maxDimension=1280,{preferAlternate=false}={}) {
     if(!Number.isFinite(duration)||duration<=0||duration>30000)throw Error('Invalid recording limit');
     if(!Number.isFinite(maxDimension)||maxDimension<320||maxDimension>1280)throw Error('Invalid recording size');
     if(this.recorder)throw Error('Recording is already active or finishing');
@@ -14,7 +14,7 @@ export class HudRecorder {
     try {
       this.stream=this.canvas.captureStream(15);const track=this.stream.getVideoTracks()[0];
       if(!track)throw Error('Canvas video capture unavailable');
-      const preferred=['video/webm;codecs=vp8','video/mp4','video/webm','video/webm;codecs=vp9'];
+      const preferred=preferAlternate?['video/webm;codecs=vp9','video/webm;codecs=vp8','video/mp4','video/webm']:['video/webm;codecs=vp8','video/mp4','video/webm','video/webm;codecs=vp9'];
       const candidates=typeof MediaRecorder.isTypeSupported==='function'?preferred.filter(x=>{try{return MediaRecorder.isTypeSupported(x)}catch{return false}}):[];let lastError;
       for(const type of [...candidates,undefined]){
         let active;

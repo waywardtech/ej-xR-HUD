@@ -93,3 +93,11 @@ Added an elapsed startup timer to the recording controls and both Cardboard eyes
 Added an optional per-eye labelled alignment guide. Investigated temporary startup resolution reduction but reverted it after concurrent synthetic tests still timed out; encoder startup remains unresolved.
 
 A synthetic desktop preview also exposed the stop button overlapping right-eye telemetry. Two-eye mode now places that button at the bottom center; an automated check confirms its placement and that it still stops the source. Physical-device placement remains unverified.
+
+## Unreleased — adjustable eye guide
+
+Added an eye-guide size control for both Cardboard views. Recording stress diagnostics now record when the first composite was drawn; two synthetic startup attempts timed out despite continued composite drawing.
+
+## Unreleased — alternate recording retry
+
+Manual timeout retry now tries VP9 first when supported, then the usual choices. This does not guarantee startup or initiate a recording without the user’s action.

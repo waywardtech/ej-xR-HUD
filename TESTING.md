@@ -130,3 +130,13 @@ The two-eye browser test verifies the opt-in guide is drawn on both sides and ce
 A synthetic desktop preview also exposed the stop button overlapping right-eye telemetry. Two-eye mode now places that button at the bottom center; an automated check confirms its placement and that it still stops the source. Physical-device placement remains unverified.
 
 Final regression: 27 unit tests, 65 browser tests and three server tests passed. The final browser suite was rerun after the stop-control placement change. The synthetic preview does not validate physical headset alignment.
+
+## 2026-12-02 — guide size and recording diagnostics
+
+Synthetic browser coverage verifies the eye-guide slider changes both rendered ring radii and its value display. Two concurrent 960-pixel Cardboard-mode attempts timed out despite first composite draws within roughly 8 ms and 351 ms of construction and 130 draw calls per attempt; start events arrived after timeout and cancellation. These measurements do not prove frames reached the encoder or identify the cause. iPhone and physical headset behavior remain untested.
+
+## 2026-12-02 — alternate-format retry
+
+After two 960-pixel default-format startup timeouts with ongoing canvas draws, four concurrent synthetic VP9 recordings passed. The small sequential comparison does not establish causation or target-device support. Tests verify explicit retry prefers VP9 only when supported, returns to the normal format order otherwise, and does not start without user action and a running source.
+
+Final ordinary regression: 29 unit tests, 66 browser tests and three server tests passed. Synthetic results do not validate the app on an iPhone or physical Cardboard viewer.

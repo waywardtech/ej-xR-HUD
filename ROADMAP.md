@@ -93,3 +93,11 @@ The recording startup wait is visible in the panel and both eyes. Synchronous st
 Added an opt-in two-eye alignment aid; it is not an optical calibration. Temporary further resolution reduction during recording startup was tested and reverted because it did not prevent timeouts. Physical alignment and comfort remain open.
 
 A synthetic desktop preview also exposed the stop button overlapping right-eye telemetry. Two-eye mode now places that button at the bottom center; an automated check confirms its placement and that it still stops the source. Physical-device placement remains unverified.
+
+## 2026-12-02 — adjustable eye guide
+
+The two-eye guide has an adjustable size. The guide remains a visual aid, not an optical calibration. Concurrent recorder startup failures were observed even while the app continued composing frames; hardware and the cause remain unverified.
+
+## 2026-12-02 — alternate recording retry
+
+The explicit 640-pixel retry prefers VP9 when the browser reports support, with the normal format order as fallback. Limited synthetic comparisons are not evidence of target-device reliability.
