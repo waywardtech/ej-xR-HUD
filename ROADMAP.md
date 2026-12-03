@@ -87,3 +87,9 @@ Added a one-click lower-load Cardboard setup and guarded it during active record
 ## 2026-12-02 — startup feedback
 
 The recording startup wait is visible in the panel and both eyes. Synchronous start failures can try another supported format; asynchronous startup stalls and actual-device performance remain open.
+
+## 2026-12-02 — eye alignment guide
+
+Added an opt-in two-eye alignment aid; it is not an optical calibration. Temporary further resolution reduction during recording startup was tested and reverted because it did not prevent timeouts. Physical alignment and comfort remain open.
+
+A synthetic desktop preview also exposed the stop button overlapping right-eye telemetry. Two-eye mode now places that button at the bottom center; an automated check confirms its placement and that it still stops the source. Physical-device placement remains unverified.

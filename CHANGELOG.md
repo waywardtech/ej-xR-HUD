@@ -87,3 +87,9 @@ Added an explicit Cardboard setup button that selects two-eye mode and lower-loa
 ## Unreleased — recording startup feedback
 
 Added an elapsed startup timer to the recording controls and both Cardboard eyes. A synchronous encoder start failure now tries the next supported format, with bounded cleanup and stale-event guards. Asynchronous startup timeouts under load remain unresolved.
+
+## Unreleased — Cardboard alignment guide
+
+Added an optional per-eye labelled alignment guide. Investigated temporary startup resolution reduction but reverted it after concurrent synthetic tests still timed out; encoder startup remains unresolved.
+
+A synthetic desktop preview also exposed the stop button overlapping right-eye telemetry. Two-eye mode now places that button at the bottom center; an automated check confirms its placement and that it still stops the source. Physical-device placement remains unverified.

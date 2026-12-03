@@ -122,3 +122,11 @@ Final ordinary regression: 25 unit tests, 62 browser tests and three server test
 Unit tests exercise fallback after synchronous start failure, late callbacks from the failed attempt, and track release if every start fails. Browser tests verify the fallback and the startup timer drawn in both eyes. A concurrent synthetic Cardboard-mode run passed six 640-pixel recordings with multiple decoded frames; another browser ran briefly during the run. Previous asynchronous timeouts remain unexplained. Real Cardboard optics, camera, iPhone behavior and performance remain untested.
 
 The first full browser run passed 63/64: the startup-cancellation check asserted the indicator before asynchronous stop cleanup completed. The check was changed to wait for the indicator to disappear; its focused rerun and the full 64-test browser rerun passed. The 27 unit and three server tests also passed. This does not resolve the previously observed asynchronous startup timeout.
+
+## 2026-12-02 — eye guide and recording experiment
+
+The two-eye browser test verifies the opt-in guide is drawn on both sides and ceases when disabled. A temporary extra Cardboard startup-resolution reduction produced four passing and two timed-out concurrent recordings and was reverted. A later mixed 640/960-pixel run passed six concurrent recordings. The timeout diagnostic now reports composite draw count and first-draw timing. These limited tests do not establish a fix or physical optical alignment.
+
+A synthetic desktop preview also exposed the stop button overlapping right-eye telemetry. Two-eye mode now places that button at the bottom center; an automated check confirms its placement and that it still stops the source. Physical-device placement remains unverified.
+
+Final regression: 27 unit tests, 65 browser tests and three server tests passed. The final browser suite was rerun after the stop-control placement change. The synthetic preview does not validate physical headset alignment.

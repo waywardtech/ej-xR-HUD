@@ -93,3 +93,9 @@ Added a button selecting dual mode, lower render load and 640-pixel recording wi
 ## 2026-12-02 — recording startup timing and fallback
 
 Added an elapsed startup indicator in the panel and both eyes, preserving the existing cancellable timeout. Extended format fallback to handle synchronous MediaRecorder.start() exceptions as well as construction exceptions. Failed attempts are detached before retry; tests cover late callbacks and stream release when all attempts fail. Six concurrent synthetic Cardboard-mode recordings at 640 pixels passed; another browser test ran briefly alongside. This limited result does not resolve earlier asynchronous timeouts or validate a physical headset.
+
+## 2026-12-02 — eye guide and startup experiment
+
+Added an optional labelled circle at each eye reticle; it has no identity or depth function and is not a calibrated optical alignment. The browser test checks both labels and positions, default-off behavior and disabling. Tested a temporary additional startup resolution reduction in two-eye lower-load mode; in two simultaneous sequences, four recordings passed and two timed out, so the experiment was removed rather than claiming benefit. After removal, a mixed-size synthetic concurrent run passed three 640-pixel and three 960-pixel recordings. The recording test now includes composite-draw count and timing in timeout diagnostics. These small runs do not establish causality or a startup fix; physical hardware was not tested.
+
+A synthetic desktop preview also exposed the stop button overlapping right-eye telemetry. Two-eye mode now places that button at the bottom center; an automated check confirms its placement and that it still stops the source. Physical-device placement remains unverified.
