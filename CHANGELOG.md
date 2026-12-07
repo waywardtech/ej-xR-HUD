@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1 RC2 private testbed update (2026-12-07)
+
+- Restored the First Light HUD. Basic settings opens first and offers display, color, sound and camera controls. Advanced retains the full panel, and preferences persist in a first-party cookie.
+- A repeatedly detected, centered object can receive a permanent local tag. Supported browsers can use on-device speech. Safari and other browsers without it display a large class-and-color guess before saving it.
+- Recording startup timeouts distinguish missing HUD submissions from a recorder that never signals startup after submissions. A recorder left inactive without firing an event now releases its track and can be retried.
+- The Chromium stress probe now exercises the app recorder with synthetic WebGL and HUD canvases and up to eight concurrent recordings. Startup neared the 20-second limit in one loaded batch, and some clips yielded fewer than two decoded frames. Explicit frame requests performed poorly and were reverted. Heavy-load recording and physical iPhone behavior remain open.
+
 ## 0.1 RC1 candidate — 2026-11-29
 
 Recovered v0.1-dev from Drive; retained unchanged. Added WebGL monoscopic single/dual display, radial adjustment, calibration grid, analogue effects, simulation, independently drawn HUD, source-labelled frame rates and camera lifecycle handling. Added desktop unit tests, documentation and adult acceptance checklist. Browser simulation and STOP inspected manually. Device acceptance not run. This is an engineering candidate, not an approved release.

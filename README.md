@@ -40,7 +40,7 @@ WebGL is required; unsupported devices show STOP. A clean video element remains 
 
 Node 20+ runs `npm test`. Python serves the static files. No npm install or build step is necessary. The original Drive development archive is retained at `baseline.zip`, with extracted source under `baseline/`. See [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) for provenance and test history. The source repository initially contained only `.gitattributes`.
 
-The optional `npm run probe:recording` runs a synthetic, camera-free Chromium recorder check and reports startup time, output size and decoded-frame count. Set `PROBE_RUNS` from 1 to 20 for repeated fresh-browser attempts. It records no real media and saves no clip. Results do not validate a phone or headset.
+The optional `npm run probe:recording` runs the app’s recorder on synthetic WebGL and HUD canvases in Chromium. Set `PROBE_RUNS` from 1 to 20 and `PROBE_CONCURRENCY` from 1 to 8. Each run reports startup time, submitted frames, output size and whether at least two frames decoded. The probe uses a local loopback server and saves no clips. Results do not validate a phone or headset.
 
 ## Browser and private iPhone testing
 

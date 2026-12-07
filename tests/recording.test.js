@@ -19,12 +19,44 @@ test('recording time advances during capture and freezes after stop',async()=>{t
 
 test('stop before encoder start cancels immediately and ignores late start',()=>{tracks=[];draws=[];let ready='pending',status='';const r=new HudRecorder({onReady:b=>{ready=b},onStatus:s=>{status=s}});const original=FakeRecorder.prototype.start;FakeRecorder.prototype.start=function(){this.state='recording'};try{r.start(100,50);const active=r.recorder;r.frame('scene','hud');r.stop();assert.equal(r.recording,false);assert.equal(r.busy,false);assert.equal(ready,null);assert.match(status,/CANCELLED DURING STARTUP/);r.frame('new scene','new hud');assert.equal(draws.length,2);active.onstart();assert.equal(r.started,false);assert.equal(tracks[0].stopped,true)}finally{FakeRecorder.prototype.start=original}});
 
-test('missing encoder start reports timeout and discards the clip',async()=>{tracks=[];draws=[];let ready='pending',status='';const r=new HudRecorder({startTimeout:25,onReady:b=>{ready=b},onStatus:s=>{status=s}});const original=FakeRecorder.prototype.start;FakeRecorder.prototype.start=function(){this.state='recording'};try{r.start(100,50);r.recorder.chunk(10);await new Promise(resolve=>setTimeout(resolve,80));assert.equal(ready,null);assert.match(status,/START TIMED OUT.*DISCARDED/);assert.equal(tracks[0].stopped,true)}finally{FakeRecorder.prototype.start=original}});
+test('missing encoder start reports timeout and discards the clip',async()=>{tracks=[];draws=[];let ready='pending',status='';const r=new HudRecorder({startTimeout:25,onReady:b=>{ready=b},onStatus:s=>{status=s}});const original=FakeRecorder.prototype.start;FakeRecorder.prototype.start=function(){this.state='recording'};try{r.start(100,50);r.recorder.chunk(10);await new Promise(resolve=>setTimeout(resolve,80));assert.equal(ready,null);assert.match(status,/START TIMED OUT.*NO HUD FRAMES SUBMITTED.*DISCARDED/);assert.equal(tracks[0].stopped,true)}finally{FakeRecorder.prototype.start=original}});
 
+test('startup timeout releases a recorder left inactive without events',async()=>{
+  tracks=[];
+  let output='pending';
+  const recorder=new HudRecorder({startTimeout:20,onReady:blob=>{output=blob}});
+  const original=FakeRecorder.prototype.start;
+  FakeRecorder.prototype.start=function(){};
+  try{
+    recorder.start(100,50);
+    await new Promise(resolve=>setTimeout(resolve,70));
+    assert.equal(output,null);
+    assert.equal(recorder.busy,false);
+    assert.equal(tracks[0].stopped,true);
+  }finally{
+    FakeRecorder.prototype.start=original;
+  }
+});
 test('recording clock and duration limit begin after encoder startup',async()=>{tracks=[];draws=[];const r=new HudRecorder({maxDuration:35,startTimeout:500});const original=FakeRecorder.prototype.start;FakeRecorder.prototype.start=function(){this.state='recording'};try{r.start(100,50);const active=r.recorder;await new Promise(resolve=>setTimeout(resolve,65));assert.equal(r.busy,true);assert.equal(r.elapsedSeconds,0);active.onstart();assert.equal(r.started,true);await new Promise(resolve=>setTimeout(resolve,90));assert.equal(r.busy,false);assert.equal(tracks[0].stopped,true)}finally{FakeRecorder.prototype.start=original}});
 
 test('compositing is limited to the 15 fps capture cadence',()=>{tracks=[];draws=[];const r=new HudRecorder();r.start(100,50);r.frame('scene','hud',0);r.frame('scene','hud',20);r.frame('scene','hud',66);assert.equal(draws.length,2);r.frame('scene','hud',67);assert.equal(draws.length,4);r.stop()});
 
+test('encoder timeout reports the number of HUD frames submitted',async()=>{
+  let status='';
+  const recorder=new HudRecorder({startTimeout:20,onStatus:message=>{status=message}});
+  const original=FakeRecorder.prototype.start;
+  FakeRecorder.prototype.start=function(){this.state='recording'};
+  try{
+    recorder.start(100,50);
+    recorder.frame('scene','hud',0);
+    recorder.frame('scene','hud',100);
+    await new Promise(resolve=>setTimeout(resolve,70));
+    assert.match(status,/ENCODER DID NOT START \(2 HUD FRAMES SUBMITTED\).*DISCARDED/);
+    assert.equal(recorder.busy,false);
+  }finally{
+    FakeRecorder.prototype.start=original;
+  }
+});
 test('recording size preserves aspect ratio and respects the chosen maximum',()=>{tracks=[];draws=[];const r=new HudRecorder();r.start(1920,1080,30000,640);assert.equal(r.canvas.width,640);assert.equal(r.canvas.height,360);r.stop();assert.throws(()=>r.start(1920,1080,30000,9999),/Invalid recording size/)});
 
 test('missing stop event releases resources and late callbacks cannot affect a new recording',async()=>{tracks=[];draws=[];let ready='pending',status='';const r=new HudRecorder({finishTimeout:25,onReady:b=>{ready=b},onStatus:s=>{status=s}});r.start(100,50);const old=r.recorder;old.stop=function(){this.state='inactive'};r.stop();await new Promise(resolve=>setTimeout(resolve,70));assert.equal(ready,null);assert.match(status,/FINISH TIMED OUT.*DISCARDED/);assert.equal(tracks[0].stopped,true);assert.equal(r.busy,false);r.start(100,50);const current=r.recorder;old.ondataavailable({data:new Blob(['stale'])});old.onstop();assert.equal(r.recorder,current);assert.equal(tracks[1].stopped,false);current.chunk(10);r.stop();assert.equal(ready.size,10);assert.equal(tracks[1].stopped,true)});

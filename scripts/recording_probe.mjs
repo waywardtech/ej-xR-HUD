@@ -1,34 +1,96 @@
-// Synthetic browser-only recorder probe. No camera, microphone, uploads or saved media.
+// Runs the production recorder against synthetic WebGL and HUD canvases.
+import http from 'node:http';
+import {readFile} from 'node:fs/promises';
 import {chromium} from 'playwright-core';
+
 const runs=Number(process.env.PROBE_RUNS||1);
+const concurrency=Number(process.env.PROBE_CONCURRENCY||1);
 if(!Number.isInteger(runs)||runs<1||runs>20)throw Error('PROBE_RUNS must be between 1 and 20');
+if(!Number.isInteger(concurrency)||concurrency<1||concurrency>8)throw Error('PROBE_CONCURRENCY must be between 1 and 8');
+const recorderModule=await readFile(new URL('../recording.js',import.meta.url));
+const server=http.createServer((req,res)=>{
+  if(req.url==='/recording.js'){
+    res.setHeader('Content-Type','text/javascript');
+    res.end(recorderModule);
+  }else res.end('<!doctype html><title>Recorder probe</title>');
+});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const url='http://127.0.0.1:'+server.address().port;
+let browser;
 let failures=0;
-for(let i=0;i<runs;i++){
-  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-  const page=await browser.newPage({viewport:{width:1000,height:600}});
-  try{
-   const result=await page.evaluate(async()=>{
-    const canvas=document.createElement('canvas');canvas.width=960;canvas.height=576;
-    const ctx=canvas.getContext('2d'),stream=canvas.captureStream(15),track=stream.getVideoTracks()[0];
-    const type='video/webm;codecs=vp8';if(!MediaRecorder.isTypeSupported(type))throw Error('VP8 unavailable');
-    const recorder=new MediaRecorder(stream,{mimeType:type}),chunks=[];let draws=0,firstDraw=null,started=null,failed=null,finished=false;
-    const now=()=>performance.now(),requested=now();
-    const draw=()=>{if(firstDraw===null)firstDraw=now();draws++;ctx.fillStyle=draws%2?'#c02020':'#801010';ctx.fillRect(0,0,canvas.width,canvas.height)};
-    draw();const paint=setInterval(draw,67);
-    const result=await new Promise(resolve=>{
-     const done=()=>{if(finished)return;finished=true;clearInterval(paint);clearTimeout(startTimer);clearTimeout(finishTimer);stream.getTracks().forEach(t=>t.stop());resolve({startupMs:started===null?null:Math.round(started-requested),firstDrawMs:Math.round(firstDraw-requested),draws,bytes:chunks.reduce((n,b)=>n+b.size,0),failure:failed})};
-     let finishTimer;const startTimer=setTimeout(()=>{failed='start timeout';clearInterval(paint);if(recorder.state!=='inactive')recorder.stop();finishTimer=setTimeout(done,5000)},20000);
-     recorder.onstart=()=>{if(failed)return;started=now();clearTimeout(startTimer);setTimeout(()=>{clearInterval(paint);if(recorder.state!=='inactive')recorder.stop();finishTimer=setTimeout(done,5000)},2500)};
-     recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data)};recorder.onerror=()=>{failed='recorder error';if(recorder.state!=='inactive')recorder.stop()};recorder.onstop=done;recorder.start(1000);
-    });
-    let decodedFrames=null;
-    if(!result.failure&&result.bytes){
-     const video=document.createElement('video'),url=URL.createObjectURL(new Blob(chunks,{type:recorder.mimeType||type}));video.muted=true;video.playsInline=true;video.src=url;
-     decodedFrames=await new Promise(resolve=>{let count=0,settled=false;const timer=setTimeout(done,8000);function done(){if(settled)return;settled=true;clearTimeout(timer);video.pause();resolve(count)}video.onended=done;video.onerror=done;function next(){video.requestVideoFrameCallback(()=>{count++;if(count>=2)done();else next()})}if(typeof video.requestVideoFrameCallback!=='function'){done();return}next();video.play().catch(done)});URL.revokeObjectURL(url);
+try{
+  browser=await chromium.launch({
+    executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',
+    headless:true,
+    args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader',
+      '--disable-background-timer-throttling','--disable-renderer-backgrounding']
+  });
+  for(let first=1;first<=runs;first+=concurrency){
+    const batch=await Promise.allSettled(Array.from({length:Math.min(concurrency,runs-first+1)},async(_,index)=>{
+      const page=await browser.newPage({viewport:{width:1280,height:720}});
+      try{
+        await page.goto(url);
+        const result=await page.evaluate(async()=>{
+          const {HudRecorder}=await import('/recording.js');
+          const scene=document.createElement('canvas'),hud=document.createElement('canvas');
+          for(const canvas of [scene,hud]){canvas.width=1280;canvas.height=720}
+          const gl=scene.getContext('webgl',{preserveDrawingBuffer:false});
+          if(!gl)throw Error('WebGL unavailable');
+          const overlay=hud.getContext('2d');
+          let status,draws=0,firstDrawMs=null,startupMs=null,resolveClip;
+          const clip=new Promise(resolve=>{resolveClip=resolve});
+          const requested=performance.now();
+          const recorder=new HudRecorder({
+            onStatus(message){
+              status=message;
+              if(message==='RECORDING · VIDEO ONLY')startupMs=Math.round(performance.now()-requested);
+            },
+            onReady:resolveClip
+          });
+          recorder.start(scene.width,scene.height,2500,960);
+          const track=recorder.stream.getVideoTracks()[0];
+          let next;
+          function draw(now){
+            if(firstDrawMs===null)firstDrawMs=Math.round(performance.now()-requested);
+            gl.clearColor(draws++%2?.8:.4,.05,.03,1);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+            overlay.fillStyle='#ffb29c';
+            overlay.fillRect(20+draws%50,20,80,8);
+            recorder.frame(scene,hud,now);
+            next=requestAnimationFrame(draw);
+          }
+          next=requestAnimationFrame(draw);
+          const blob=await clip;
+          cancelAnimationFrame(next);
+          let decodedFrames=0;
+          if(blob?.size){
+            const video=document.createElement('video'),src=URL.createObjectURL(blob);
+            video.muted=true;video.playsInline=true;video.src=src;
+            decodedFrames=await new Promise(resolve=>{
+              let frames=0;
+              const timer=setTimeout(done,8000);
+              function done(){clearTimeout(timer);video.pause();resolve(frames)}
+              function next(){video.requestVideoFrameCallback(()=>++frames>=2?done():next())}
+              video.onended=done;video.onerror=done;
+              next();video.play().catch(done);
+            });
+            URL.revokeObjectURL(src);
+          }
+          return {startupMs,firstDrawMs,draws,submittedFrames:recorder.submittedFrames,
+            bytes:blob?.size||0,decodedFrames,trackState:track.readyState,status};
+        });
+        return {run:first+index,...result};
+      }finally{await page.close()}
+    }));
+    for(const item of batch){
+      if(item.status==='rejected'){console.error(item.reason);failures++;continue}
+      const result=item.value;
+      console.log(JSON.stringify(result));
+      if(result.startupMs===null||result.decodedFrames<2||result.trackState!=='ended')failures++;
     }
-    return {...result,decodedFrames,trackState:track.readyState};
-   });
-   console.log(JSON.stringify({run:i+1,...result}));if(result.failure||result.bytes<1000||result.decodedFrames<2||result.trackState!=='ended')failures++;
-  }finally{await page.close();await browser.close()}
+  }
+}finally{
+  await browser?.close();
+  await new Promise(resolve=>server.close(resolve));
 }
 if(failures)process.exitCode=1;
