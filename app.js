@@ -81,7 +81,23 @@ if(token!==generation)return null;state='LIVE';source='CAMERA';scene.style.visib
 function startSimulation(){stop('STARTING SIMULATION');if(!program){stop('STOP — WEBGL UNAVAILABLE');return}state='LIVE';source='SIMULATED';scene.style.visibility='visible';lastFrame=performance.now();frameCount=0;camFPS=0;$('status').textContent='SIMULATED CAMERA — NO LIVE VIDEO';}
 function simulation(now){sx.fillStyle='#29232a';sx.fillRect(0,0,960,540);let g=sx.createLinearGradient(0,0,960,540);g.addColorStop(0,'#546d75');g.addColorStop(1,'#aa755c');sx.fillStyle=g;sx.fillRect(0,0,960,540);sx.fillStyle='#263938';sx.fillRect(0,360,960,180);sx.fillStyle='#d7b493';sx.fillRect(100,120,190,240);sx.fillStyle='#526272';sx.fillRect(650,80,180,300);sx.fillStyle='#edc697';sx.beginPath();const targetX=480+Math.sin(now/3000)*70;sx.arc(targetX,270,48,0,Math.PI*2);sx.fill();simulatedTarget={id:'simulation-target',x:targetX/960,y:.5};acquisition=dwell.update(simulatedTarget,now);$('perceptionStatus').textContent=acquisition.selected?'SIMULATED TARGET SELECTED':'SIMULATED TARGET: DWELL '+Math.round(acquisition.progress*100)+'%';}
 function updateOrientation(){const portrait=innerHeight>innerWidth,dual=$('mode').value==='dual';document.body.classList.toggle('dual-view',dual);$('orientationStatus').hidden=!dual||!portrait}
-function resize(){const cap=$('mode').value==='dual'&&$('cardboardPerformance').checked?1:2,d=Math.min(devicePixelRatio||1,cap),w=Math.max(1,Math.round(innerWidth*d)),h=Math.max(1,Math.round(innerHeight*d));for(const c of [scene,hud])if(c.width!==w||c.height!==h){c.width=w;c.height=h}}
+function resize(){
+  const displayCap=$('mode').value==='dual'&&$('cardboardPerformance').checked?1:2;
+  let scale=Math.min(devicePixelRatio||1,displayCap);
+  if(hudRecorder.recording){
+    // Avoid drawing pixels the recorder would immediately downsample.
+    const captureEdge=Math.max(hudRecorder.canvas.width,hudRecorder.canvas.height);
+    scale=Math.min(scale,captureEdge/Math.max(1,innerWidth,innerHeight));
+  }
+  const w=Math.max(1,Math.round(innerWidth*scale));
+  const h=Math.max(1,Math.round(innerHeight*scale));
+  for(const canvas of [scene,hud]){
+    if(canvas.width!==w||canvas.height!==h){
+      canvas.width=w;
+      canvas.height=h;
+    }
+  }
+}
 const uniformLocations=new Map();
 function uniform(name,val){if(!uniformLocations.has(name))uniformLocations.set(name,gl.getUniformLocation(program,name));const l=uniformLocations.get(name);if(Array.isArray(val))gl.uniform2fv(l,val);else gl.uniform1f(l,val)}
 function drawLevels(x,w,h,u,pad){if(!lightLevels)return;const left=x+w*.62,top=h*.23,bw=w*.29,row=Math.max(u*1.25,11),small=Math.max(9,u*.72);ctx.save();ctx.font=`${small}px monospace`;ctx.fillStyle='#ffd4c5';ctx.textAlign='left';ctx.fillText((source==='SIMULATED'?'SIM':'EST')+' IMAGE RGB / %',left,top);for(const [i,entry] of [lightLevels.frame,lightLevels.center].entries()){const y=top+row*(1+i*2.2);ctx.fillStyle='#ffd4c5';ctx.fillText((i?'CENTER ':'FRAME  ')+entry.brightness.toFixed(0),left,y);for(let c=0;c<3;c++){const yy=y+row*.8+c*row*.34;ctx.fillStyle=['#ff6c61','#8ed68a','#8cb7ff'][c];ctx.fillRect(left,yy,bw*entry.rgb[c]/100,Math.max(1,row*.18))}}const y=top+row*5.8,chartH=Math.max(14,h*.055);ctx.strokeStyle='#ffb7a5';ctx.strokeRect(left,y,bw,chartH);if(lightHistory.length>1){for(const [key,color] of [['frame','#ffb7a5'],['center','#ffffff']]){ctx.strokeStyle=color;ctx.beginPath();lightHistory.forEach((v,i)=>{const xx=left+i*bw/29,yy=y+chartH*(1-v[key]/100);if(i===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy)});ctx.stroke()}}ctx.fillStyle='#ffd4c5';ctx.fillText('FRAME / CENTER',left,y+chartH+2);const hy=y+chartH+row*1.5,hh=Math.max(14,h*.04),bar=bw/10;ctx.fillText('F/C DARK → LIGHT',left,hy);for(let i=0;i<8;i++){const bh=hh*lightLevels.histogram[i],ch=hh*lightLevels.centerHistogram[i];ctx.fillStyle='#ff9b80';ctx.fillRect(left+i*bar,hy+row+hh-bh,bar*.34,bh);ctx.fillStyle='#fff';ctx.fillRect(left+i*bar+bar*.38,hy+row+hh-ch,bar*.34,ch)}ctx.restore()}

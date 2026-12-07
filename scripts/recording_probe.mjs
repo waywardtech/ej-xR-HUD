@@ -6,9 +6,14 @@ import {chromium} from 'playwright-core';
 
 const runs=Number(process.env.PROBE_RUNS||1);
 const size=Number(process.env.PROBE_SIZE||960);
+const renderSize=Number(process.env.PROBE_RENDER_SIZE||1280);
+if(![640,960,1280].includes(renderSize))throw Error('PROBE_RENDER_SIZE must be 640, 960 or 1280');
 const renderFps=Number(process.env.PROBE_RENDER_FPS||60);
 if(![15,30,60].includes(renderFps))throw Error('PROBE_RENDER_FPS must be 15, 30 or 60');
 const ffprobe=process.env.PROBE_FFPROBE;
+const durationMs=Number(process.env.PROBE_DURATION_MS||2500);
+if(!Number.isInteger(durationMs)||durationMs<1000||durationMs>30000)throw Error('PROBE_DURATION_MS must be between 1000 and 30000');
+const toleranceMs=250;
 if(![640,960,1280].includes(size))throw Error('PROBE_SIZE must be 640, 960 or 1280');
 const concurrency=Number(process.env.PROBE_CONCURRENCY||1);
 if(!Number.isInteger(runs)||runs<1||runs>20)throw Error('PROBE_RUNS must be between 1 and 20');
@@ -36,10 +41,10 @@ try{
       const page=await browser.newPage({viewport:{width:1280,height:720}});
       try{
         await page.goto(url);
-        const result=await page.evaluate(async({size,renderFps,independent})=>{
+        const result=await page.evaluate(async({size,renderSize,renderFps,durationMs,independent})=>{
           const {HudRecorder}=await import('/recording.js');
           const scene=document.createElement('canvas'),hud=document.createElement('canvas');
-          for(const canvas of [scene,hud]){canvas.width=1280;canvas.height=720}
+          for(const canvas of [scene,hud]){canvas.width=renderSize;canvas.height=Math.round(renderSize*9/16)}
           const gl=scene.getContext('webgl',{preserveDrawingBuffer:false});
           if(!gl)throw Error('WebGL unavailable');
           const overlay=hud.getContext('2d');
@@ -53,7 +58,7 @@ try{
             },
             onReady:resolveClip
           });
-          recorder.start(scene.width,scene.height,2500,size);
+          recorder.start(scene.width,scene.height,durationMs,size);
           const track=recorder.stream.getVideoTracks()[0];
           const mimeType=recorder.recorder.mimeType;
           let next,lastDraw=-Infinity;
@@ -88,8 +93,8 @@ try{
           return {startupMs,firstDrawMs,mimeType,draws,submittedFrames:recorder.submittedFrames,
             bytes:blob?.size||0,decodedFrames,trackState:track.readyState,status,
             payload:independent&&blob?.size?Array.from(new Uint8Array(await blob.arrayBuffer())):null};
-        },{size,renderFps,independent:Boolean(ffprobe)});
-        return {run:first+index,size,renderFps,...result};
+        },{size,renderSize,renderFps,durationMs,independent:Boolean(ffprobe)});
+        return {run:first+index,size,renderSize,renderFps,requestedDurationMs:durationMs,...result};
       }finally{await page.close()}
     }));
     for(const item of batch){
@@ -98,20 +103,26 @@ try{
       const {payload,...summary}=result;
       if(payload){
         const probe=spawnSync(ffprobe,['-v','error','-select_streams','v:0','-show_frames',
-          '-show_entries','frame=best_effort_timestamp_time','-of','json','pipe:0'],
+          '-show_entries','frame=best_effort_timestamp_time,duration_time','-of','json','pipe:0'],
           {input:Buffer.from(payload),encoding:'utf8',timeout:8000,windowsHide:true});
         if(probe.status===0){
           const frames=(JSON.parse(probe.stdout).frames||[])
-            .map(frame=>Number(frame.best_effort_timestamp_time)).filter(Number.isFinite);
+            .map(frame=>({time:Number(frame.best_effort_timestamp_time),duration:Number(frame.duration_time)}))
+            .filter(frame=>Number.isFinite(frame.time)).sort((a,b)=>a.time-b.time);
+          const last=frames.at(-1);
           summary.decodedFrames=frames.length;
-          summary.mediaSpanMs=frames.length>1?Math.round((frames.at(-1)-frames[0])*1000):0;
+          summary.mediaSpanMs=frames.length>1?Math.round((last.time-frames[0].time)*1000):0;
+          summary.decodedDurationMs=summary.mediaSpanMs+Math.round((last?.duration||0)*1000);
+          summary.shortfallMs=durationMs-summary.decodedDurationMs;
+          summary.reachedDuration=frames.length>1&&summary.shortfallMs<=toleranceMs;
+          summary.withinTolerance=summary.reachedDuration&&Math.abs(summary.shortfallMs)<=toleranceMs;
         }else{
           summary.decodeError=probe.error?.message||probe.stderr.trim()||'ffprobe failed';
         }
       }
       console.log(JSON.stringify(summary));
       if(summary.startupMs===null||summary.decodedFrames<2||summary.trackState!=='ended'||
-        (ffprobe&&!(summary.mediaSpanMs>=2000)))failures++;
+        (ffprobe&&!summary.reachedDuration))failures++;
     }
   }
 }finally{

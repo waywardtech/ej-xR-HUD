@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1 RC2 recording canvas update (2026-12-07)
+
+- During startup and capture, the HUD renders at or below the selected capture size. The normal render resolution returns when capture stops.
+- The stress probe now accepts the requested duration and render size. It uses ffprobe timestamps and the last frame’s duration when available, and reports the shortfall and whether the clip is within 250 ms of the request.
+- For a 10-second limit at 640 px, eight concurrent Chromium recordings contained 4.78–4.95 s of decoded video with the 1280 px source canvas. Matching the render canvas to 640 px raised that to 8.86–8.97 s in an eight-way rerun. No clip in that loaded batch reached 10 s within tolerance. Two single-recorder runs produced 10.10 and 11.51 s, so the displayed timer still does not bound the encoded timeline precisely. A 750 ms finalization delay, MP4 preference, shorter chunk intervals and an 8 FPS capture cap were tested and left out. Physical iPhone results remain unverified.
+
 ## 0.1 RC2 recording follow-up (2026-12-07)
 
 - The preview and simulation now draw only as often as capture needs, up to 10 FPS during startup and 15 FPS while recording. New profiles start at 640 px. Saved recording sizes and the 960 px and 1280 px choices are still available.
