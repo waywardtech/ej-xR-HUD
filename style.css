@@ -37,3 +37,12 @@
 #orientationStatus{color:#fff2cb;background:#673318;border:1px solid #f7c994;padding:10px;font-weight:bold;font-size:12px}
 
 body.dual-view #controls{top:auto;right:auto;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%)}
+
+#autoDisclosure{position:fixed;z-index:4;left:8px;top:8px;max-width:80%;background:#5e2619;color:#fff;border:1px solid #ffd4c5;padding:8px;font-weight:bold;font-size:12px}
+
+.settings-tabs { display:flex; gap:8px; margin:14px 0; }
+.settings-tabs [aria-pressed="true"] { background:#ffd4c5; color:#240b08; }
+#identifyPrompt { position:fixed; z-index:5; top:18%; left:50%; transform:translateX(-50%); width:max-content; max-width:85%; padding:10px; background:#32130e; color:#fff; border:2px solid #ffbd9e; text-align:center; }
+#identifyPrompt.warning { animation:identify-warning .8s ease-out; }
+@keyframes identify-warning { from { background:#932f20; } to { background:#32130e; } }
+@media(prefers-reduced-motion:reduce) { #identifyPrompt.warning { animation:none; } }
