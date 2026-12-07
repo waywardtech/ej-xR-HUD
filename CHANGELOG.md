@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1 RC2 recording follow-up (2026-12-07)
+
+- The preview and simulation now draw only as often as capture needs, up to 10 FPS during startup and 15 FPS while recording. New profiles start at 640 px. Saved recording sizes and the 960 px and 1280 px choices are still available.
+- The stress probe can decode clips independently with ffprobe and report their media timestamps. In 16 concurrent-load runs at 960 px, startup peaked at 2.97 s and decoded spans were 0.17–1.11 s for a requested 2.5 s. Pacing at 15 FPS gave 1.05–1.36 s spans. With 640 px and the same pacing, all 16 produced multiple frames, spans were 1.43–2.08 s and startup peaked at 1.67 s. Some clips are still short under this load. iPhone results remain unverified.
+
 ## 0.1 RC2 private testbed update (2026-12-07)
 
 - Restored the First Light HUD. Basic settings opens first and offers display, color, sound and camera controls. Advanced retains the full panel, and preferences persist in a first-party cookie.
