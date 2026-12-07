@@ -1,18 +1,36 @@
 # ej AR HUD — First Light
 
-Experimental v0.1 RC2 candidate. **Not accepted for headset use.** iPhone, camera, optics, latency, and safety checks are outstanding. This is not a navigation or obstacle-avoidance system. Adult validation first; any child use must follow the viewer manufacturer’s age and fit guidance, seated and directly supervised. Stop for discomfort. Do not walk while wearing it.
+[![CI](https://github.com/waywardtech/ej-xR-HUD/actions/workflows/ci.yml/badge.svg)](https://github.com/waywardtech/ej-xR-HUD/actions/workflows/ci.yml)
+
+**A zero-dependency WebGL sci-fi HUD and simulated sensorium experiment**, born from an idea to turn an ordinary smartphone and cardboard viewer into a Terminator-style heads-up display. Built with a clean separation between raw camera/sensor inputs, scripted simulation lab, and strict browser-local privacy boundaries.
+
+> **Experimental v0.1 RC2 candidate — Not accepted for headset use.**
+> iPhone, camera, optics, latency, and safety checks are outstanding. This is not a navigation or obstacle-avoidance system. Adult validation first; any child use must follow the viewer manufacturer’s age and fit guidance, seated and directly supervised. Stop for discomfort. Do not walk while wearing it.
+
+<table>
+  <tr>
+    <td align="center"><img src="evidence/2026-11-30-simulation-lab.png" width="360" alt="Simulation lab view showing split-eye WebGL HUD"><br><sub><b>Simulation Lab</b></sub></td>
+    <td align="center"><img src="evidence/2026-12-01-sensorium-simulated.png" width="360" alt="Simulated sensorium HUD with telemetry overlays"><br><sub><b>Simulated Sensorium</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="evidence/2026-12-01-project-marker.png" width="360" alt="Project QR marker detection in simulated view"><br><sub><b>Project QR Markers (EJHUD:)</b></sub></td>
+    <td align="center"><img src="evidence/2026-12-01-image-audio-charts.png" width="360" alt="Image brightness histogram and uncalibrated audio RMS meter"><br><sub><b>Image &amp; Audio Charts</b></sub></td>
+  </tr>
+</table>
+
+*(All screenshots above are generated from the built-in simulated scene; no live camera imagery or participants are shown.)*
 
 ## Run locally
 
 No packages are required for the application. With Python 3 installed, run `python scripts/dev_server.py` in this directory and open http://127.0.0.1:49183/ in a desktop browser. Opening the app requests camera and then microphone permission, starts in handheld single-camera mode, enables the analysis modules and hides the controls. Sound analysis can automatically file and replay short local clips; see the privacy notes below. STOP / CONTROLS stops both sources and opens setup. If audio cannot start automatically, open controls and tap Enable microphone meter, then Arm sound analysis. For manual setup or an offline simulation, open `/?setup=1`.
 
-For the iPhone, use a private, trusted HTTPS server reachable on the local network. Ordinary LAN HTTP is not a secure camera context; localhost on the PC does not refer to the phone. The repository includes a private HTTPS test server; certificate trust setup is described in IPHONE_TESTING.md. Do not bypass browser certificate warnings. Open in Safari, start in handheld mode, grant camera access, and perform the adult checks in TESTING.md before considering a viewer. Rear-facing is a preference, not a guarantee: verify the actual camera and orientation.
+For the iPhone, use a private, trusted HTTPS server reachable on the local network. Ordinary LAN HTTP is not a secure camera context; localhost on the PC does not refer to the phone. The repository includes a private HTTPS test server; certificate trust setup is described in [IPHONE_TESTING.md](IPHONE_TESTING.md). Do not bypass browser certificate warnings. Open in Safari, start in handheld mode, grant camera access, and perform the adult checks in [TESTING.md](TESTING.md) before considering a viewer. Rear-facing is a preference, not a guarantee: verify the actual camera and orientation.
 
 ## Controls and boundaries
 
 Basic settings opens first when controls are shown. Switch between Single and Dual, choose Red, Green, Blue or Full Color, and turn Sound on or off. These settings apply live. Changing a Basic setting starts the camera if it is stopped. Restart asks before interrupting a session, and settings are restored from a first-party cookie. Advanced contains the full setup panel.
 
-Center a repeatedly detected, untagged object to trigger Identify. The HUD flashes a warning, then listens for a short spoken label on browsers that support local recognition. The first final transcript is saved as heard, with no edit control. People are excluded. Tags match the detector class and approximate center color, so similar objects can share a tag and lighting changes can affect the match.
+Center a repeatedly detected, untagged object to trigger Identify. The HUD flashes a warning, then listens for a short spoken label on browsers that support local recognition. The first final transcript is saved as heard. If on-device speech is unavailable or the microphone is off, the HUD displays a large guess based on the detected class and color, then saves it. Tags have no edit control. People are excluded. Tags match the detector class and approximate center color, so similar objects can share a tag and lighting changes can affect the match.
 
 The Set up Cardboard button selects two-eye mode, lower render load and a 640-pixel recording size without starting a source or changing optical calibration. It is unavailable during an active or finishing recording. In Cardboard two-eye mode, a portrait display shows a rotate-to-landscape cue in each eye. The optional Cardboard lower render load setting caps render resolution to the viewport pixel dimensions in two-eye mode; this can reduce detail in the display, snapshots and recordings, and has not been measured on a phone. The optional Cardboard eye alignment guide draws a labelled circle in each eye, with an adjustable size; it is an aid for checking alignment, not an optical calibration. In two-eye mode the stop/controls button sits at the bottom center to avoid the upper telemetry. Two eyes receive the same monoscopic image. Scale controls fit versus crop; eye centres adjust symmetrically, vertical centre shifts both. Lens correction is an uncalibrated radial coefficient; grid and controls are aids, not a validated optical prescription. Natural colour bypasses red, noise, scanlines and bleed; resolution and optical settings remain active. Source, frame rates and unavailable sensors are labelled. Camera cadence is measured with video frame callbacks where supported, otherwise estimated from video time; render cadence is counted, not a latency measurement. Simulation cadence is simulated. A 750 ms stale-frame watchdog is best effort and runs only while the page can execute; operating system suspension can delay it. Camera interruption, backgrounding or graphics failure stops the session. Restart requires an explicit action.
 
@@ -20,7 +38,7 @@ WebGL is required; unsupported devices show STOP. A clean video element remains 
 
 ## Development
 
-Node 20+ runs `npm test`. Python serves the static files. No npm install or build step is necessary. The original Drive development archive is retained at `baseline.zip`, with extracted source under `baseline/`. See DEVELOPMENT_LOG.md for provenance and test history. The source repository initially contained only `.gitattributes`.
+Node 20+ runs `npm test`. Python serves the static files. No npm install or build step is necessary. The original Drive development archive is retained at `baseline.zip`, with extracted source under `baseline/`. See [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) for provenance and test history. The source repository initially contained only `.gitattributes`.
 
 The optional `npm run probe:recording` runs a synthetic, camera-free Chromium recorder check and reports startup time, output size and decoded-frame count. Set `PROBE_RUNS` from 1 to 20 for repeated fresh-browser attempts. It records no real media and saves no clip. Results do not validate a phone or headset.
 
@@ -44,7 +62,7 @@ Relative light is enabled by default. With a source running, the app samples a 3
 
 With project QR marker scanning enabled by default and a live camera, and aim at the [sample project marker](marker-demo.png) on another screen or printed on paper. Only QR text matching `EJHUD:` followed by 1–24 uppercase ASCII letters, digits, underscores or hyphens is accepted; arbitrary QR text is discarded and URLs are never opened. Camera frames are sampled locally and decoded in a worker. Scanning runs only with a live camera and stops on STOP.
 
-To name an observed marker, type a label, confirm permission and select Save / Update. Change a label the same way; use Saved markers and Delete selected label to remove one, even when the camera is off. Mappings remain in local storage for this browser and origin until removed or browser data is cleared. A QR marker can be copied, so a label is only a user-assigned association, never proof of identity. Do not associate a person without their consent. The sample is intentionally public and shared; make separate markers with non-personal IDs for experiments. See THIRD_PARTY.md and TESTING.md.
+To name an observed marker, type a label, confirm permission and select Save / Update. Change a label the same way; use Saved markers and Delete selected label to remove one, even when the camera is off. Mappings remain in local storage for this browser and origin until removed or browser data is cleared. A QR marker can be copied, so a label is only a user-assigned association, never proof of identity. Do not associate a person without their consent. The sample is intentionally public and shared; make separate markers with non-personal IDs for experiments. See [THIRD_PARTY.md](THIRD_PARTY.md) and [TESTING.md](TESTING.md).
 
 ## Mission Snapshot
 
@@ -84,4 +102,14 @@ Selecting a filed sound shows its stored trigger waveform without replaying it. 
 
 On normal launch, **Local face localization (no identity)** is enabled with the live camera. The short-range BlazeFace model processes reduced clean frames locally in a separate worker and displays estimated face boxes. It does not identify people or create face embeddings. Results can be wrong or stale and are cleared on STOP; the app discards results older than three seconds. With nonzero lens correction, it shows a count without projecting boxes. The face and object workers can run together, but combined real-model performance, battery and heat have not been measured. This model is a short-range detector; a public still-photo fixture is not evidence of live-camera or iPhone accuracy.
 
-The video recorder has an open intermittent regression in headless Chromium: a heavily loaded repeat produced an empty recording, and another produced a black recording. The app shows elapsed startup time in the controls and in each eye until the browser reports encoder startup; the recording clock and selected time limit begin at that point. Stopping during startup cancels the attempt. If startup does not complete within twenty seconds, it is discarded with a timeout message; Stop recording cancels the attempt sooner. If finalization fails to complete within five seconds, the app releases the recording track and discards the attempt. After either timeout, Retry at 640 px offers a manual lower-size attempt and prefers VP9 if the browser reports support, falling back to the usual choices when unavailable or synchronously rejected. It does not start automatically and needs a running source. The alternate format may still time out. In one stress failure a supposedly black video was independently decoded and contained the expected image, but only one frame; other runs produced empty clips. The recorder limits compositing to at most 15 frames per second and temporarily reduces display updates while the encoder is starting. Normal updates resume after startup or cancellation. Eight concurrent synthetic checks passed using the 640-pixel setting, but startup and frame delivery under other loads and devices remain unresolved. Review each resulting video before relying on it.
+The video recorder has an open intermittent regression in headless Chromium: a heavily loaded repeat produced an empty recording, and another produced a black recording. The app shows elapsed startup time in the controls and in each eye until the browser reports encoder startup; the recording clock and selected time limit begin at that point. Stopping during startup cancels the attempt. If startup does not complete within twenty seconds, it is discarded with a timeout message; Stop recording cancels the attempt sooner. If finalization fails to complete within five seconds, the app releases the recording track and discards the attempt. After either timeout, Retry at 640 px offers a manual lower-size attempt and prefers VP9 if the browser reports support, falling back to the usual choices when unavailable or synchronously rejected. It does not start automatically and needs a running source. The alternate format may still time out. In one stress failure a supposedly black video was independently decoded and contained the expected image, but only one frame; other runs produced empty clips. The recorder limits compositing to at most 15 frames per second and temporarily reduces display updates and pauses new camera detector work while the encoder is starting. Normal updates resume after startup or cancellation. Eight concurrent synthetic checks passed using the 640-pixel setting, but startup and frame delivery under other loads and devices remain unresolved. Review each resulting video before relying on it.
+
+## Documentation index
+
+- [ARCHITECTURE.md](ARCHITECTURE.md) · [REQUIREMENTS.md](REQUIREMENTS.md) · [ROADMAP.md](ROADMAP.md)
+- [TESTING.md](TESTING.md) · [IPHONE_TESTING.md](IPHONE_TESTING.md) · [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)
+- [PRIVACY.md](PRIVACY.md) · [SECURITY.md](SECURITY.md) · [THIRD_PARTY.md](THIRD_PARTY.md)
+
+## License
+
+[MIT License](LICENSE) © 2026 Daniel Teixeira-Gomes. Third-party QR decoding uses `jsQR` (Apache-2.0; see [vendor/jsqr/LICENSE](vendor/jsqr/LICENSE) and [THIRD_PARTY.md](THIRD_PARTY.md)).

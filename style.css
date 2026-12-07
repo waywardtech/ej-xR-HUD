@@ -46,3 +46,5 @@ body.dual-view #controls{top:auto;right:auto;left:50%;bottom:max(8px,env(safe-ar
 #identifyPrompt.warning { animation:identify-warning .8s ease-out; }
 @keyframes identify-warning { from { background:#932f20; } to { background:#32130e; } }
 @media(prefers-reduced-motion:reduce) { #identifyPrompt.warning { animation:none; } }
+
+#identifyPrompt.guess { top:50%; transform:translate(-50%,-50%); font-size:clamp(24px,7vw,84px); font-weight:bold; max-width:94vw; overflow-wrap:anywhere; }

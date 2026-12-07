@@ -46,8 +46,7 @@ test('Basic settings apply live, confirm restart, and survive reload',async()=>{
     assert.equal(await p.locator('#basicSound').isChecked(),false);
   }finally{await p.close()}
 });
-test('repeat object detection files the first on-device transcript across reloads',async()=>{
-  const p=await pageWith(()=>{
+function objectTagFixture(){
     AudioContext.prototype.resume=function(){return Promise.resolve()};
     window.Worker=class{
       constructor(url){this.object=String(url).includes('detector-worker')}
@@ -61,7 +60,9 @@ test('repeat object detection files the first on-device transcript across reload
       }
       terminate(){}
     };
-    window.SpeechRecognition=class{
+    if(new URLSearchParams(location.search).has('guess')){
+      window.SpeechRecognition=undefined;window.webkitSpeechRecognition=undefined;
+    }else window.SpeechRecognition=class{
       get processLocally(){return this.local}
       set processLocally(value){this.local=value}
       start(track){
@@ -74,10 +75,12 @@ test('repeat object detection files the first on-device transcript across reload
     navigator.mediaDevices.getUserMedia=async options=>{
       if(options.audio)return new AudioContext().createMediaStreamDestination().stream;
       const c=document.createElement('canvas');c.width=320;c.height=240;
-      const x=c.getContext('2d'),draw=()=>{x.fillStyle='#88b260';x.fillRect(0,0,320,240)};
+      const x=c.getContext('2d'),draw=()=>{x.fillStyle='#68b260';x.fillRect(0,0,320,240)};
       draw();setInterval(draw,60);return c.captureStream(25);
     };
-  },true);
+}
+test('repeat object detection files the first on-device transcript across reloads',async()=>{
+  const p=await pageWith(objectTagFixture,true);
   try{
     await p.getByText('UNTAGGED OBJECT · cat').waitFor();
     await p.getByText('TAG FILED · Captain Mittens').waitFor();
@@ -85,6 +88,19 @@ test('repeat object detection files the first on-device transcript across reload
     await p.reload();
     const tags=await p.evaluate(()=>JSON.parse(localStorage.getItem('ej-hud-object-tags-v1')));
     assert.deepEqual(Object.values(tags),['Captain Mittens']);
+  }finally{await p.close()}
+});
+test('a browser without local speech previews the guess before filing it',async()=>{
+  const p=await browser.newPage({viewport:{width:1000,height:600}});
+  await p.addInitScript(objectTagFixture);
+  try{
+    await p.goto(base+'/?guess=1');
+    await p.getByText('GUESS · Green cat').waitFor();
+    assert.equal(await p.evaluate(()=>localStorage.getItem('ej-hud-object-tags-v1')),null);
+    const prompt=await p.locator('#identifyPrompt').boundingBox();
+    assert.ok(Math.abs(prompt.y+prompt.height/2-300)<2);
+    await p.getByText('TAG FILED · Green cat').waitFor();
+    assert.deepEqual(await p.evaluate(()=>Object.values(JSON.parse(localStorage.getItem('ej-hud-object-tags-v1')))),['Green cat']);
   }finally{await p.close()}
 });
 test('camera playback that stalls after permission stops and releases the track',async()=>{

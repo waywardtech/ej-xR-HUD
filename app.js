@@ -202,7 +202,7 @@ function cancelIdentify(){
     try {job.recognition?.abort()} catch{}
   }
   $('identifyPrompt').hidden=true;
-  $('identifyPrompt').classList.remove('warning');
+  $('identifyPrompt').classList.remove('warning','guess');
   $('identifyListen').hidden=true;
   $('identifyListen').textContent='Identify';
 }
@@ -224,7 +224,7 @@ function observeTag(){
   }
   tagObservations.clear();
   for(const [id,value] of current)tagObservations.set(id,value);
-  if(identifyJob||tagNoticeTimer||!$('basicSound').checked||!audioStream||!objectSelection.selected||soundLab.playing||soundLab.recorder||soundLab.filing)return;
+  if(identifyJob||tagNoticeTimer||!objectSelection.selected||soundLab.playing||soundLab.recorder||soundLab.filing)return;
   const selected=objectResults.find(d=>d.id===objectSelection.id);
   const sighting=selected&&current.get(selected.id);
   if(!sighting||tagFor(selected)||objectFrameTime-sighting.first<1000)return;
@@ -247,12 +247,11 @@ function listenForTag(job){
   if(identifyJob!==job)return;
   if(!objectResults.some(d=>d.id===job.id&&d.tagKey===job.key)){cancelIdentify();return}
   const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!Recognition||!('processLocally' in Recognition.prototype)){
-    finishTag('Identify requires on-device speech recognition');
+  const track=audioStream?.getAudioTracks()[0];
+  if(!Recognition||!('processLocally' in Recognition.prototype)||track?.readyState!=='live'){
+    showObjectGuess(job);
     return;
   }
-  const track=audioStream?.getAudioTracks()[0];
-  if(track?.readyState!=='live'){cancelIdentify();return}
   const recognition=new Recognition();
   job.recognition=recognition;
   recognition.processLocally=true;
@@ -263,15 +262,7 @@ function listenForTag(job){
     if(identifyJob!==job||recognition!==job.recognition||!event.results[0]?.isFinal)return;
     const text=event.results[0][0].transcript.trim().slice(0,64);
     if(!text){finishTag('No speech recognized');return}
-    try {
-      const saved=JSON.parse(localStorage.getItem(tagStorageKey)||'{}');
-      if(!Object.hasOwn(saved,job.key)){
-        saved[job.key]=text;
-        localStorage.setItem(tagStorageKey,JSON.stringify(saved));
-      }
-      objectTags[job.key]=saved[job.key];
-      finishTag('TAG FILED · '+objectTags[job.key]);
-    }catch{finishTag('Tag could not be saved')}
+    saveObjectTag(job,text);
   };
   recognition.onerror=event=>{
     if(identifyJob!==job)return;
@@ -291,6 +282,31 @@ function listenForTag(job){
     if(job.tapped)finishTag('Identify unavailable');
     else offerIdentifyTap();
   }
+}
+function showObjectGuess(job){
+  const [category,r,g,b]=JSON.parse(job.key);
+  const color=Math.max(r,g,b)===0?'Dark':Math.min(r,g,b)===3?'Bright':
+    r>g&&r>b?'Red':g>r&&g>b?'Green':b>r&&b>g?'Blue':
+    r===g&&r>b?'Golden':r===b&&r>g?'Purple':g===b&&g>r?'Teal':'Gray';
+  const guess=color+' '+category;
+  $('identifyStatus').textContent='GUESS · '+guess;
+  $('identifyPrompt').classList.remove('warning');
+  $('identifyPrompt').classList.add('guess');
+  clearTimeout(job.timeout);
+  job.timeout=setTimeout(()=>saveObjectTag(job,guess),1800);
+}
+function saveObjectTag(job,text){
+  if(identifyJob!==job)return;
+  if(!objectResults.some(d=>d.id===job.id&&d.tagKey===job.key)){cancelIdentify();return}
+  try{
+    const saved=JSON.parse(localStorage.getItem(tagStorageKey)||'{}');
+    if(!Object.hasOwn(saved,job.key)){
+      saved[job.key]=text;
+      localStorage.setItem(tagStorageKey,JSON.stringify(saved));
+    }
+    objectTags[job.key]=saved[job.key];
+    finishTag('TAG FILED · '+objectTags[job.key]);
+  }catch{finishTag('Tag could not be saved')}
 }
 function offerIdentifyTap(){
   $('identifyStatus').textContent='Tap Identify to speak a permanent tag';
