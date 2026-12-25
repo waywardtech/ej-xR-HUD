@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-alpha.1
+
+First testable MVP milestone following 0.1.0-rc.2. The maintainer has used the project in the field. This release updates version metadata only. Recording duration can vary under load. Verify capture on the intended device before relying on timing.
+
 ## 0.1 RC2 recording canvas update (2026-12-07)
 
 - During startup and capture, the HUD renders at or below the selected capture size. The normal render resolution returns when capture stops.
