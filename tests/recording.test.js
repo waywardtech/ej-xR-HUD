@@ -73,3 +73,44 @@ test('all synchronous start failures release the video track',()=>{tracks=[];dra
 test('explicit alternate retry prefers VP9 when supported and otherwise uses the normal formats',()=>{tracks=[];draws=[];const original=globalThis.MediaRecorder,attempts=[];globalThis.MediaRecorder=class extends FakeRecorder{static isTypeSupported(type){return type!=='video/webm;codecs=vp9'||globalThis.allowVp9}constructor(stream,options){attempts.push(options?.mimeType);super(stream,options)}};try{globalThis.allowVp9=true;const r=new HudRecorder();r.start(100,50,30000,640,{preferAlternate:true});assert.equal(attempts[0],'video/webm;codecs=vp9');r.stop();globalThis.allowVp9=false;r.start(100,50,30000,640,{preferAlternate:true});assert.equal(attempts[1],'video/webm;codecs=vp8');r.stop()}finally{delete globalThis.allowVp9;globalThis.MediaRecorder=original}});
 
 test('alternate retry falls back when VP9 construction fails',()=>{tracks=[];draws=[];const original=globalThis.MediaRecorder,attempts=[];globalThis.MediaRecorder=class extends FakeRecorder{static isTypeSupported(){return true}constructor(stream,options){attempts.push(options?.mimeType);if(options?.mimeType==='video/webm;codecs=vp9')throw Error('VP9 unavailable');super(stream,options)}};try{const r=new HudRecorder();r.start(100,50,30000,640,{preferAlternate:true});assert.deepEqual(attempts,['video/webm;codecs=vp9','video/webm;codecs=vp8']);r.stop();assert.equal(tracks[0].stopped,true)}finally{globalThis.MediaRecorder=original}});
+
+test('inactive encoder error releases the stream even without a stop event', () => {
+  tracks = []; draws = [];
+  const results = [];
+  const recorder = new HudRecorder({onReady: blob => results.push(blob)});
+  recorder.start(320, 240);
+  const old = recorder.recorder;
+  old.chunk(16);
+  old.state = 'inactive';
+  old.onerror();
+  try {
+    assert.equal(recorder.busy, false);
+    assert.equal(recorder.started, false);
+    assert.equal(tracks[0].stopped, true);
+    assert.deepEqual(results, [null]);
+    recorder.start(320, 240);
+    old.chunk(4);
+    old.onstop();
+    recorder.recorder.chunk(8);
+    recorder.stop();
+    assert.equal(results.length, 2);
+    assert.equal(results[1].size, 8);
+  } finally {
+    recorder.recorder?.onstop();
+  }
+});
+
+test('inactive encoder can still deliver its final chunk before stop', () => {
+  tracks = []; draws = [];
+  const results = [];
+  const recorder = new HudRecorder({onReady: blob => results.push(blob)});
+  recorder.start(320, 240);
+  const old = recorder.recorder;
+  old.state = 'inactive';
+  recorder.stop();
+  old.chunk(8);
+  old.onstop();
+  assert.equal(results.length, 1);
+  assert.equal(results[0].size, 8);
+  assert.equal(recorder.started, false);
+});

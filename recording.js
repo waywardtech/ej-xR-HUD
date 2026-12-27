@@ -55,11 +55,43 @@ export class HudRecorder {
     this.context.drawImage(hud,0,0,this.canvas.width,this.canvas.height);
     this.submittedFrames++;
   }
-  stop(){if(this.recorder&&this.recorder.state!=='inactive'&&!this.stopRequested){this.endedAt=performance.now();this.stopRequested=true;clearTimeout(this.timer);clearTimeout(this.startTimer);if(!this.startedEvent&&!this.failed){this.failed=true;this.onStatus('RECORDING CANCELLED DURING STARTUP — DISCARDED')}const active=this.recorder;this.stopTimer=setTimeout(()=>{if(this.recorder===active){this.failed=true;this.onStatus('RECORDING FINISH TIMED OUT — DISCARDED');this.finishRecording?.()}},this.finishTimeout);try{active.stop()}catch(e){this.failed=true;this.onStatus('RECORDING FAILED — DISCARDED');this.finishRecording?.()}}}
+  stop() {
+    const active = this.recorder;
+    if (!active) return;
+    // An encoder may become inactive before delivering its error or final
+    // data. Discard failures immediately, but let a normal final chunk arrive.
+    if (active.state === 'inactive' && this.failed) {
+      this.finishRecording?.();
+      return;
+    }
+    if (this.stopRequested) return;
+    this.endedAt = performance.now();
+    this.stopRequested = true;
+    clearTimeout(this.timer);
+    clearTimeout(this.startTimer);
+    if (!this.startedEvent && !this.failed) {
+      this.failed = true;
+      this.onStatus('RECORDING CANCELLED DURING STARTUP — DISCARDED');
+    }
+    this.stopTimer = setTimeout(() => {
+      if (this.recorder !== active) return;
+      this.failed = true;
+      this.onStatus('RECORDING FINISH TIMED OUT — DISCARDED');
+      this.finishRecording?.();
+    }, this.finishTimeout);
+    if (active.state === 'inactive') return;
+    try {
+      active.stop();
+    } catch {
+      this.failed = true;
+      this.onStatus('RECORDING FAILED — DISCARDED');
+      this.finishRecording?.();
+    }
+  }
 
   get startupElapsedSeconds(){return this.recorder&&!this.startedEvent&&this.requestedAt!==null?Math.min(this.startTimeout/1000,Math.max(0,(performance.now()-this.requestedAt)/1000)):0}
   get elapsedSeconds(){return this.startedAt===null?0:Math.max(0,Math.min(this.maxDuration/1000,((this.endedAt??performance.now())-this.startedAt)/1000))}
-  get started(){return this.startedEvent&&!this.stopRequested}
+  get started(){return this.startedEvent && this.recording}
   get recording(){return this.recorder?.state==='recording'&&!this.stopRequested}
   get busy(){return this.recorder!==null}
 }
