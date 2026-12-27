@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Release recording resources if an inactive encoder reports an error without a stop event. Preserve a delayed final chunk on normal shutdown.
+- Windows verification passed 33 Node tests, three server tests and 12 targeted Chrome tests. Physical iPhone capture and encoded duration under load remain unverified.
+
 ## 1.0.0-alpha.1
 
 First testable MVP milestone following 0.1.0-rc.2. The maintainer has used the project in the field. This release updates version metadata only. Recording duration can vary under load. Verify capture on the intended device before relying on timing.
